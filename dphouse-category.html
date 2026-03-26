@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DPHOUSE — Électronique Premium</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --void: #050404;
+      --onyx: #0D0B0B;
+      --carbon: #141212;
+      --graphite: #1E1B1B;
+      --smoke: #2A2626;
+      --ash: #3D3838;
+      --burgundy-deep: #5C0F24;
+      --burgundy: #7A1A35;
+      --burgundy-bright: #9B2244;
+      --gold-muted: #9C7A3F;
+      --gold: #C6A15B;
+      --gold-light: #DDB96A;
+      --gold-pale: #F0D49A;
+      --cream: #F5EDD8;
+      --white-soft: #E8E4DC;
+      --glass: rgba(20,18,18,0.88);
+      --ease-out: cubic-bezier(0.16,1,0.3,1);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'DM Sans',sans-serif;background:var(--void);color:var(--white-soft);overflow-x:hidden;}
+    ::-webkit-scrollbar{width:3px;}
+    ::-webkit-scrollbar-track{background:var(--void);}
+    ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--burgundy),var(--gold));border-radius:10px;}
+    h1,h2,h3,h4,.serif{font-family:'Cormorant Garamond',serif;}
+    .gold{color:var(--gold);}
+
+    /* ── TOP BAR ── */
+    .top-bar{background:var(--void);border-bottom:1px solid rgba(198,161,91,0.12);padding:.5rem 0;font-size:.72rem;color:#888;}
+    .top-bar a{color:#888;text-decoration:none;transition:color .2s;}
+    .top-bar a:hover{color:var(--gold);}
+    .top-bar i{color:var(--gold);font-size:.75rem;margin-right:4px;}
+    .free-delivery{background:linear-gradient(90deg,var(--burgundy-deep),var(--burgundy));color:var(--gold-pale)!important;padding:2px 14px;border-radius:30px;font-weight:500;letter-spacing:.04em;}
+    .social-dot{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:1px solid rgba(198,161,91,0.2);border-radius:50%;color:#666;transition:all .3s var(--ease-out);font-size:.7rem;}
+    .social-dot:hover{border-color:var(--gold);color:var(--gold);background:rgba(198,161,91,.08);transform:translateY(-2px);}
+
+    /* ── HEADER ── */
+    .main-header{position:sticky;top:0;z-index:1050;background:var(--glass);backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid rgba(198,161,91,0.12);transition:all .4s ease;padding:.8rem 0;}
+    .main-header.scrolled{padding:.5rem 0;background:rgba(5,4,4,.96);border-bottom-color:rgba(198,161,91,.25);}
+    .logo-wrap{text-decoration:none;display:inline-block;}
+    .logo-main{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;letter-spacing:.12em;background:linear-gradient(135deg,#fff 30%,var(--gold) 70%,var(--gold-light) 100%);background-clip:text;-webkit-background-clip:text;color:transparent;line-height:1;}
+    .logo-sub{font-family:'DM Sans',sans-serif;font-size:.55rem;letter-spacing:.35em;color:var(--gold-muted);text-transform:uppercase;margin-top:2px;display:block;}
+    .search-wrap{display:flex;align-items:center;background:var(--carbon);border-radius:100px;border:1px solid var(--smoke);overflow:hidden;transition:border-color .3s,box-shadow .3s;}
+    .search-wrap:focus-within{border-color:rgba(198,161,91,.5);box-shadow:0 0 0 3px rgba(198,161,91,.08);}
+    .search-cat-btn{background:none;border:none;color:#666;font-size:.75rem;padding:.6rem 1rem;white-space:nowrap;border-right:1px solid var(--smoke);display:flex;align-items:center;gap:4px;}
+    .search-input{background:transparent;border:none;color:var(--white-soft);padding:.65rem 1rem;font-size:.85rem;flex:1;outline:none;font-family:'DM Sans',sans-serif;}
+    .search-input::placeholder{color:#555;}
+    .search-submit{background:var(--burgundy);border:none;color:var(--gold-pale);padding:.65rem 1.3rem;font-size:.8rem;font-weight:500;letter-spacing:.03em;transition:background .2s;}
+    .search-submit:hover{background:var(--burgundy-bright);}
+    .header-action{display:flex;flex-direction:column;align-items:center;color:#aaa;text-decoration:none;font-size:.65rem;letter-spacing:.05em;text-transform:uppercase;gap:3px;transition:color .2s;}
+    .header-action i{font-size:1.15rem;color:var(--gold);}
+    .header-action:hover{color:var(--gold);}
+    .cart-badge{position:absolute;top:-4px;right:-6px;background:var(--burgundy-bright);color:white;font-size:.6rem;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;}
+
+    /* ── NAV ── */
+    .main-nav{background:var(--onyx);border-bottom:1px solid rgba(198,161,91,0.1);}
+    .main-nav .nav-link{font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#888;padding:.9rem 1.1rem;position:relative;transition:color .2s;}
+    .main-nav .nav-link::after{content:'';position:absolute;bottom:0;left:50%;right:50%;height:1.5px;background:var(--gold);transition:all .3s var(--ease-out);}
+    .main-nav .nav-link:hover{color:var(--gold);}
+    .main-nav .nav-link:hover::after{left:1.1rem;right:1.1rem;}
+    .main-nav .nav-link.active{color:var(--gold-light);}
+    .main-nav .nav-link.active::after{left:1.1rem;right:1.1rem;}
+    .nav-gem{background:linear-gradient(90deg,var(--burgundy-deep),var(--burgundy));color:var(--gold-pale)!important;padding:.3rem 1rem;border-radius:30px;font-size:.68rem;letter-spacing:.12em;}
+    .nav-gem::after{display:none!important;}
+
+    /* ── BREADCRUMB ── */
+    .breadcrumb-section{background:var(--onyx);border-bottom:1px solid rgba(198,161,91,.08);padding:.8rem 0;}
+    .breadcrumb-item a{color:#666;text-decoration:none;font-size:.78rem;transition:color .2s;}
+    .breadcrumb-item a:hover{color:var(--gold);}
+    .breadcrumb-item.active{color:var(--gold);font-size:.78rem;}
+    .breadcrumb-item+.breadcrumb-item::before{color:#444;}
+
+    /* ── CATEGORY HERO ── */
+    .cat-hero{padding:3rem 0 2.5rem;background:linear-gradient(135deg,var(--void) 60%,rgba(92,15,36,.25) 100%);border-bottom:1px solid rgba(198,161,91,.1);position:relative;overflow:hidden;}
+    .cat-hero::after{content:'';position:absolute;right:-100px;top:50%;transform:translateY(-50%);width:400px;height:400px;background:radial-gradient(circle,rgba(198,161,91,.06) 0%,transparent 70%);pointer-events:none;}
+    .cat-eyebrow{font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem;}
+    .cat-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:600;color:#fff;line-height:1.1;}
+    .cat-title em{font-style:italic;color:var(--gold-light);}
+    .cat-desc{color:#666;font-size:.9rem;line-height:1.75;max-width:500px;margin-top:.8rem;}
+    .cat-stats{display:flex;gap:2rem;margin-top:1.8rem;flex-wrap:wrap;}
+    .cat-stat-item{text-align:center;}
+    .cat-stat-num{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;color:var(--gold);line-height:1;}
+    .cat-stat-label{font-size:.65rem;color:#555;letter-spacing:.1em;text-transform:uppercase;}
+    .cat-hero-icon{font-size:9rem;color:rgba(198,161,91,.06);position:absolute;right:3rem;top:50%;transform:translateY(-50%);animation:floatSlow 8s ease-in-out infinite;}
+    @keyframes floatSlow{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 15px));}}
+
+    /* ── FILTER BAR ── */
+    .filter-bar{background:var(--carbon);border:1px solid var(--smoke);border-radius:20px;padding:1.4rem 1.8rem;margin-bottom:2rem;position:sticky;top:90px;z-index:100;}
+    .filter-label{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-muted);margin-bottom:.5rem;display:block;}
+    .filter-select{background:var(--graphite);border:1px solid var(--smoke);color:var(--white-soft);border-radius:10px;padding:.55rem 1rem;font-family:'DM Sans',sans-serif;font-size:.8rem;width:100%;transition:border-color .2s;outline:none;cursor:pointer;}
+    .filter-select:focus{border-color:rgba(198,161,91,.4);}
+    .filter-select option{background:var(--graphite);}
+    .filter-tag-group{display:flex;flex-wrap:wrap;gap:.5rem;}
+    .filter-tag{background:var(--graphite);border:1px solid var(--smoke);color:#888;font-size:.7rem;letter-spacing:.06em;padding:.35rem .9rem;border-radius:30px;cursor:pointer;transition:all .25s;user-select:none;}
+    .filter-tag:hover{border-color:rgba(198,161,91,.4);color:var(--gold-light);}
+    .filter-tag.active{background:var(--burgundy-deep);border-color:var(--burgundy);color:var(--gold-pale);}
+    .filter-divider{width:1px;background:var(--smoke);align-self:stretch;margin:0 .5rem;}
+    .result-count{font-size:.78rem;color:#555;}
+    .result-count span{color:var(--gold);font-weight:600;}
+    .view-toggle{display:flex;gap:4px;}
+    .view-btn{width:34px;height:34px;background:var(--graphite);border:1px solid var(--smoke);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#555;cursor:pointer;transition:all .2s;font-size:.85rem;}
+    .view-btn.active,.view-btn:hover{border-color:rgba(198,161,91,.4);color:var(--gold);}
+
+    /* ── PRICE RANGE ── */
+    .price-range-wrap{position:relative;}
+    .price-range-inputs{display:flex;gap:.5rem;align-items:center;}
+    .price-input{background:var(--graphite);border:1px solid var(--smoke);color:var(--white-soft);border-radius:8px;padding:.4rem .7rem;font-size:.75rem;width:100%;outline:none;font-family:'DM Sans',sans-serif;}
+    .price-input::placeholder{color:#444;}
+    .price-sep{color:#444;font-size:.8rem;}
+
+    /* ── PRODUCTS GRID ── */
+    .products-section{padding:2rem 0 4rem;}
+    .prod-card{background:var(--carbon);border:1px solid var(--smoke);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;height:100%;transition:all .45s var(--ease-out);position:relative;}
+    .prod-card:hover{transform:translateY(-10px);border-color:rgba(198,161,91,.35);box-shadow:0 28px 56px -16px rgba(0,0,0,.6),0 0 0 1px rgba(198,161,91,.08);}
+    .prod-img-wrap{position:relative;overflow:hidden;height:210px;background:var(--graphite);}
+    .prod-img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out);}
+    .prod-card:hover .prod-img{transform:scale(1.07);}
+    .prod-badge{position:absolute;top:10px;left:10px;font-size:.6rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:30px;z-index:2;}
+    .badge-new{background:var(--burgundy);color:var(--gold-pale);}
+    .badge-promo{background:var(--gold);color:#0a0804;}
+    .badge-limited{background:rgba(13,11,11,.92);border:1px solid var(--gold);color:var(--gold);}
+    .badge-top{background:linear-gradient(90deg,#1a0b00,#2d1200);border:1px solid rgba(198,161,91,.4);color:var(--gold-light);}
+    .prod-wishlist{position:absolute;top:10px;right:10px;width:32px;height:32px;background:rgba(13,11,11,.85);backdrop-filter:blur(8px);border:1px solid var(--smoke);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#555;font-size:.8rem;cursor:pointer;transition:all .3s;z-index:2;opacity:0;}
+    .prod-card:hover .prod-wishlist{opacity:1;}
+    .prod-wishlist:hover{border-color:var(--burgundy-bright);color:var(--burgundy-bright);}
+    .prod-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,4,4,.5) 0%,transparent 40%);opacity:0;transition:opacity .4s;}
+    .prod-card:hover .prod-overlay{opacity:1;}
+    .prod-quick{position:absolute;bottom:1rem;left:50%;transform:translateX(-50%) translateY(10px);white-space:nowrap;background:rgba(198,161,91,.95);color:#0a0804;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.45rem 1.2rem;border-radius:30px;opacity:0;transition:all .35s var(--ease-out);z-index:3;text-decoration:none;border:none;cursor:pointer;}
+    .prod-card:hover .prod-quick{opacity:1;transform:translateX(-50%) translateY(0);}
+    .prod-body{padding:1.2rem;flex:1;display:flex;flex-direction:column;}
+    .prod-category{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-muted);margin-bottom:.3rem;}
+    .prod-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--white-soft);line-height:1.3;margin-bottom:.5rem;flex:1;}
+    .prod-rating{display:flex;align-items:center;gap:.3rem;margin-bottom:.7rem;}
+    .prod-rating i{color:var(--gold);font-size:.7rem;}
+    .prod-rating span{font-size:.72rem;color:#555;}
+    .prod-price-row{display:flex;align-items:baseline;gap:.5rem;margin-bottom:.9rem;}
+    .prod-price{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:600;color:var(--gold);}
+    .prod-old{font-size:.78rem;color:#444;text-decoration:line-through;}
+    .prod-actions{display:flex;gap:.5rem;}
+    .btn-detail{flex:1;background:transparent;border:1px solid rgba(198,161,91,.3);border-radius:100px;padding:.55rem;color:var(--gold-light);font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;transition:all .3s;text-decoration:none;}
+    .btn-detail:hover{background:rgba(198,161,91,.08);border-color:var(--gold);color:var(--gold);}
+    .btn-cart-sm{width:40px;height:40px;background:var(--burgundy-deep);border:1px solid var(--burgundy);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold-pale);font-size:.9rem;cursor:pointer;transition:all .3s;flex-shrink:0;}
+    .btn-cart-sm:hover{background:var(--burgundy-bright);border-color:var(--gold);}
+
+    /* ── LIST VIEW ── */
+    .list-view .prod-card{flex-direction:row;height:auto;}
+    .list-view .prod-img-wrap{width:240px;min-width:240px;height:auto;min-height:180px;flex-shrink:0;}
+    .list-view .prod-quick{display:none;}
+    .list-view .prod-body{padding:1.5rem;}
+    .list-view .prod-name{font-size:1.3rem;}
+    .list-view .prod-desc-short{display:block!important;}
+    .prod-desc-short{display:none;font-size:.8rem;color:#666;line-height:1.6;margin-bottom:.8rem;}
+
+    /* ── SIDEBAR FILTERS ── */
+    .sidebar{position:sticky;top:90px;}
+    .sidebar-card{background:var(--carbon);border:1px solid var(--smoke);border-radius:18px;padding:1.5rem;margin-bottom:1.2rem;}
+    .sidebar-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--white-soft);margin-bottom:1.1rem;padding-bottom:.7rem;border-bottom:1px solid var(--smoke);}
+    .brand-item{display:flex;align-items:center;gap:.7rem;padding:.5rem 0;cursor:pointer;transition:color .2s;}
+    .brand-item:hover .brand-label{color:var(--gold);}
+    .brand-checkbox{width:16px;height:16px;background:var(--graphite);border:1px solid var(--ash);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;}
+    .brand-item.checked .brand-checkbox{background:var(--burgundy);border-color:var(--gold);color:var(--gold-pale);font-size:.65rem;}
+    .brand-label{font-size:.82rem;color:#888;flex:1;}
+    .brand-count{font-size:.68rem;color:#555;background:var(--graphite);padding:1px 7px;border-radius:20px;}
+    .price-slider{width:100%;-webkit-appearance:none;height:3px;background:linear-gradient(90deg,var(--burgundy) var(--pct,50%),var(--smoke) 0%);border-radius:3px;outline:none;margin:1rem 0;}
+    .price-slider::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:var(--gold);border-radius:50%;cursor:pointer;border:2px solid var(--carbon);box-shadow:0 0 8px rgba(198,161,91,.4);}
+    .price-display{display:flex;justify-content:space-between;font-size:.75rem;color:#666;}
+    .price-display span{color:var(--gold);}
+    .apply-filter-btn{width:100%;background:var(--burgundy-deep);border:1px solid var(--burgundy);border-radius:100px;color:var(--gold-pale);font-size:.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:.65rem;cursor:pointer;transition:all .3s;margin-top:.8rem;}
+    .apply-filter-btn:hover{background:var(--burgundy-bright);}
+
+    /* ── EMPTY STATE ── */
+    .empty-state{text-align:center;padding:5rem 2rem;}
+    .empty-icon{font-size:4rem;color:rgba(198,161,91,.2);margin-bottom:1.5rem;}
+    .empty-title{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:#fff;margin-bottom:.5rem;}
+    .empty-sub{color:#555;font-size:.9rem;}
+
+    /* ── PAGINATION ── */
+    .pagination-wrap{display:flex;justify-content:center;align-items:center;gap:.5rem;padding:3rem 0;}
+    .page-btn{width:40px;height:40px;background:var(--carbon);border:1px solid var(--smoke);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#666;font-size:.82rem;cursor:pointer;transition:all .25s;text-decoration:none;font-family:'DM Sans',sans-serif;}
+    .page-btn:hover,.page-btn.active{background:var(--burgundy-deep);border-color:var(--burgundy);color:var(--gold-pale);}
+    .page-btn.active{background:var(--burgundy);border-color:var(--gold);}
+
+    /* ── SKELETON ── */
+    .skeleton{background:linear-gradient(90deg,var(--graphite) 25%,var(--smoke) 50%,var(--graphite) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;}
+    @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+    .skel-img{height:210px;border-radius:0;}
+    .skel-line{height:12px;border-radius:6px;margin:8px 0;}
+    .skel-line.short{width:60%;}
+    .skel-line.med{width:80%;}
+
+    /* ── REVEAL ── */
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);}
+    .reveal.in{opacity:1;transform:translateY(0);}
+    .delay-1{transition-delay:.08s;}.delay-2{transition-delay:.16s;}.delay-3{transition-delay:.24s;}.delay-4{transition-delay:.32s;}
+
+    /* ── FOOTER ── */
+    .site-footer{background:var(--void);border-top:1px solid rgba(198,161,91,.15);padding:3rem 0 1.5rem;}
+    .footer-bottom{margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid var(--smoke);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:.72rem;color:#444;}
+    .footer-bottom a{color:#555;text-decoration:none;}
+    .footer-bottom a:hover{color:var(--gold);}
+    .footer-links-inline{display:flex;gap:2rem;flex-wrap:wrap;}
+    .footer-links-inline a{font-size:.78rem;color:#555;text-decoration:none;transition:color .2s;}
+    .footer-links-inline a:hover{color:var(--gold);}
+    .footer-tagline{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-muted);font-size:.9rem;}
+
+    /* ── TOAST ── */
+    .dp-toast{position:fixed;bottom:2rem;right:2rem;background:var(--carbon);border:1px solid rgba(198,161,91,.3);border-left:3px solid var(--gold);border-radius:14px;padding:1rem 1.4rem;z-index:9999;display:flex;align-items:center;gap:.8rem;transform:translateY(80px);opacity:0;transition:all .4s var(--ease-out);pointer-events:none;max-width:320px;}
+    .dp-toast.show{transform:translateY(0);opacity:1;}
+    .dp-toast i{color:var(--gold);font-size:1.2rem;}
+    .dp-toast-title{font-size:.82rem;font-weight:600;color:var(--white-soft);}
+    .dp-toast-sub{font-size:.72rem;color:#666;}
+
+    @media(max-width:992px){.sidebar{position:relative;top:auto;}.cat-hero-icon{display:none;}.filter-bar{top:70px;}}
+    @media(max-width:768px){.list-view .prod-card{flex-direction:column;}.list-view .prod-img-wrap{width:100%;min-width:100%;height:200px;}}
+  </style>
+</head>
+<body>
+
+<!-- TOAST NOTIFICATION -->
+<div class="dp-toast" id="dpToast">
+  <i class="bi bi-check-circle-fill"></i>
+  <div>
+    <div class="dp-toast-title" id="toastTitle">Ajouté au panier</div>
+    <div class="dp-toast-sub" id="toastSub">Produit ajouté avec succès</div>
+  </div>
+</div>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div class="d-flex gap-3 flex-wrap align-items-center">
+      <a href="tel:+22966789394"><i class="bi bi-telephone-fill"></i>+229 66 78 93 94</a>
+      <a href="mailto:prestige@dphouse.bj"><i class="bi bi-envelope-fill"></i>prestige@dphouse.bj</a>
+      <span><i class="bi bi-geo-alt-fill"></i>Cotonou, Zogbadje — Bénin</span>
+      <span class="free-delivery"><i class="bi bi-truck me-1"></i>Livraison offerte dès 250 000 FCFA</span>
+    </div>
+    <div class="d-flex gap-1">
+      <a href="#" class="social-dot"><i class="bi bi-facebook"></i></a>
+      <a href="#" class="social-dot"><i class="bi bi-instagram"></i></a>
+      <a href="#" class="social-dot"><i class="bi bi-whatsapp"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="main-header" id="mainHeader">
+  <div class="container">
+    <div class="row align-items-center gy-3">
+      <div class="col-lg-2 col-md-3 col-6">
+        <a href="dphouse.html" class="logo-wrap">
+          <div class="logo-main">DPHOUSE</div>
+          <span class="logo-sub">Maison d'Exception</span>
+        </a>
+      </div>
+      <div class="col-lg-7 col-md-6 d-none d-md-block">
+        <div class="search-wrap">
+          <button class="search-cat-btn text-white-50" type="button" data-bs-toggle="dropdown">Toutes <i class="bi bi-chevron-down ms-1" style="font-size:.6rem;"></i></button>
+          <ul class="dropdown-menu dropdown-menu-dark">
+            <li><a class="dropdown-item" href="#">Cuisine d'Art</a></li>
+            <li><a class="dropdown-item" href="#">TV & Home Cinéma</a></li>
+            <li><a class="dropdown-item" href="#">Électroménager</a></li>
+            <li><a class="dropdown-item" href="#">Smart Home</a></li>
+          </ul>
+          <input type="text" class="search-input" placeholder="Recherchez votre chef-d'œuvre…">
+          <button class="search-submit"><i class="bi bi-search me-1"></i>Explorer</button>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-3 col-6 d-flex justify-content-end align-items-center gap-4">
+        <a href="#" class="header-action"><i class="bi bi-heart"></i><span>Favoris</span></a>
+        <a href="#" class="header-action"><i class="bi bi-person-circle"></i><span>Compte</span></a>
+        <a href="#" class="header-action position-relative"><i class="bi bi-bag"></i><span class="cart-badge" id="cartCount">0</span><span>Panier</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="main-nav d-none d-lg-block">
+  <div class="container">
+    <ul class="list-unstyled d-flex justify-content-center mb-0 flex-wrap">
+      <li><a href="dphouse.html" class="nav-link">Accueil</a></li>
+      <li><a href="#" class="nav-link" data-cat="cuisine">Cuisine d'Exception</a></li>
+      <li><a href="#" class="nav-link" data-cat="electromenager">Électroménager</a></li>
+      <li><a href="#" class="nav-link active" data-cat="electronique">TV & Audio</a></li>
+      <li><a href="#" class="nav-link" data-cat="salon">Salon & Design</a></li>
+      <li><a href="#" class="nav-link" data-cat="smarthome">Smart Home</a></li>
+      <li class="d-flex align-items-center px-2"><a href="#" class="nav-link nav-gem"><i class="bi bi-gem me-1"></i>Édition Limitée</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb-section">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0" id="breadcrumb">
+        <li class="breadcrumb-item"><a href="dphouse.html"><i class="bi bi-house-fill me-1" style="font-size:.65rem;"></i>Accueil</a></li>
+        <li class="breadcrumb-item active" id="breadcrumbActive">Électronique Premium</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<!-- CATEGORY HERO -->
+<section class="cat-hero">
+  <div class="container position-relative">
+    <i class="bi bi-tv cat-hero-icon" id="catIcon"></i>
+    <div class="cat-eyebrow" id="catEyebrow">Collection Premium</div>
+    <h1 class="cat-title" id="catTitle">Électronique <em>Premium</em></h1>
+    <p class="cat-desc" id="catDesc">Découvrez notre sélection exclusive de téléviseurs OLED, systèmes audio haut de gamme et équipements home cinéma. Technologie de pointe, design d'exception.</p>
+    <div class="cat-stats">
+      <div class="cat-stat-item"><div class="cat-stat-num" id="statCount">0</div><div class="cat-stat-label">Produits</div></div>
+      <div class="cat-stat-item"><div class="cat-stat-num">5★</div><div class="cat-stat-label">Satisfaction</div></div>
+      <div class="cat-stat-item"><div class="cat-stat-num">24h</div><div class="cat-stat-label">Livraison</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<section class="products-section">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- SIDEBAR -->
+      <div class="col-lg-3 d-none d-lg-block">
+        <div class="sidebar">
+
+          <!-- Categories sidebar -->
+          <div class="sidebar-card">
+            <div class="sidebar-title">Catégories</div>
+            <div id="sidebarCats"></div>
+          </div>
+
+          <!-- Price filter -->
+          <div class="sidebar-card">
+            <div class="sidebar-title">Budget</div>
+            <input type="range" class="price-slider" id="priceSlider" min="0" max="1500000" value="1500000" step="10000">
+            <div class="price-display"><span>0 FCFA</span><span id="priceMax">1 500 000 FCFA</span></div>
+            <button class="apply-filter-btn" onclick="applyPriceFilter()">Appliquer le filtre</button>
+          </div>
+
+          <!-- Brands -->
+          <div class="sidebar-card">
+            <div class="sidebar-title">Marques</div>
+            <div id="sidebarBrands"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- PRODUCTS AREA -->
+      <div class="col-lg-9">
+
+        <!-- FILTER BAR -->
+        <div class="filter-bar">
+          <div class="row align-items-center gy-3">
+            <div class="col-md-8">
+              <div class="d-flex align-items-center gap-3 flex-wrap">
+                <div style="min-width:160px;">
+                  <label class="filter-label">Trier par</label>
+                  <select class="filter-select" id="sortSelect" onchange="applySort()">
+                    <option value="default">Popularité</option>
+                    <option value="price-asc">Prix croissant</option>
+                    <option value="price-desc">Prix décroissant</option>
+                    <option value="newest">Nouveautés</option>
+                    <option value="rating">Meilleures notes</option>
+                  </select>
+                </div>
+                <div class="flex-grow-1">
+                  <label class="filter-label">Type de produit</label>
+                  <div class="filter-tag-group" id="typeFilters"></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 d-flex align-items-end justify-content-md-end gap-3">
+              <div>
+                <span class="result-count">Affichage : <span id="resultCount">0</span> produits</span>
+              </div>
+              <div class="view-toggle">
+                <button class="view-btn active" id="gridViewBtn" onclick="setView('grid')" title="Vue grille"><i class="bi bi-grid-3x3-gap-fill"></i></button>
+                <button class="view-btn" id="listViewBtn" onclick="setView('list')" title="Vue liste"><i class="bi bi-list-ul"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCTS GRID -->
+        <div class="row g-4" id="productsGrid"></div>
+
+        <!-- EMPTY STATE -->
+        <div class="empty-state d-none" id="emptyState">
+          <div class="empty-icon"><i class="bi bi-search"></i></div>
+          <div class="empty-title">Aucun produit trouvé</div>
+          <p class="empty-sub">Essayez d'ajuster vos filtres pour voir plus de résultats.</p>
+          <button class="apply-filter-btn mt-3" style="max-width:200px;margin:1rem auto 0;" onclick="resetFilters()">Réinitialiser les filtres</button>
+        </div>
+
+        <!-- PAGINATION -->
+        <div class="pagination-wrap" id="paginationWrap"></div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-4">
+      <a href="dphouse.html" class="logo-wrap"><div class="logo-main">DPHOUSE</div><span class="logo-sub">Maison d'Exception</span></a>
+      <div class="footer-links-inline">
+        <a href="#">Accueil</a><a href="#">Collections</a><a href="#">Service Client</a><a href="#">Contact</a>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="#" class="social-dot"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="social-dot"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="social-dot"><i class="bi bi-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DPHOUSE — Maison d'Exception. Tous droits réservés. &nbsp;<a href="#">Mentions légales</a> · <a href="#">CGV</a></span>
+      <span class="footer-tagline">L'excellence, sans compromis.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ══════════════════════════════════════════
+//  PRODUCT DATABASE
+// ══════════════════════════════════════════
+const products = [
+  // ELECTRONIQUE
+  { id: 1, name: "TV OLED evo 65\" 4K", category: "electronique", type: "TV", price: 795000, oldPrice: 990000, brand: "LG", rating: 4.9, reviews: 128, badge: "promo", isNew: false, image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=600&auto=format&q=80", desc: "Processeur IA α9 Gen7, Dolby Atmos, bordure infinie 1mm. Expérience cinéma ultime.", featured: true },
+  { id: 2, name: "TV Neo QLED 75\" 8K", category: "electronique", type: "TV", price: 1190000, oldPrice: null, brand: "Samsung", rating: 4.8, reviews: 94, badge: "limited", isNew: false, image: "https://images.unsplash.com/photo-1461151304267-38535e780c79?w=600&auto=format&q=80", desc: "Mini LED, 8K AI Upscaling, 240Hz. La définition absolue dans votre salon.", featured: true },
+  { id: 3, name: "Barre de Son Dolby Atmos 5.1.2", category: "electronique", type: "Audio", price: 289000, oldPrice: null, brand: "Sony", rating: 4.7, reviews: 67, badge: null, isNew: true, image: "https://images.unsplash.com/photo-1545454675-3531b543be5d?w=600&auto=format&q=80", desc: "550W, HDMI eARC, Surround virtuel 360°. Vivez la musique différemment.", featured: false },
+  { id: 4, name: "Enceinte Colonne Hi-Fi 3 voies", category: "electronique", type: "Audio", price: 215000, oldPrice: 265000, brand: "Bose", rating: 4.6, reviews: 45, badge: "promo", isNew: false, image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600&auto=format&q=80", desc: "400W RMS, tweeter soie, médium kevlar. Restitution sonore de studio.", featured: false },
+  { id: 5, name: "Vidéoprojecteur Laser 4K UST", category: "electronique", type: "Projecteur", price: 875000, oldPrice: null, brand: "Epson", rating: 4.8, reviews: 38, badge: "new", isNew: true, image: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=600&auto=format&q=80", desc: "Laser Ultra Short Throw, 4K HDR, image 120\", 3000 lumens. Cinéma à 30cm du mur.", featured: true },
+  { id: 6, name: "Casque Audio Planar Magnétique", category: "electronique", type: "Audio", price: 145000, oldPrice: 185000, brand: "Audeze", rating: 4.7, reviews: 82, badge: "promo", isNew: false, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&q=80", desc: "Drivers planar 106mm, cuir premium, câble OFC détachable. Le hi-fi redéfini.", featured: false },
+  { id: 7, name: "TV OLED 55\" Gallery Design", category: "electronique", type: "TV", price: 620000, oldPrice: null, brand: "LG", rating: 4.8, reviews: 56, badge: "new", isNew: true, image: "https://images.unsplash.com/photo-1593784991095-a205069470b6?w=600&auto=format&q=80", desc: "Finesse 1,9mm, mode galerie d'art, OLED α9. S'accroche au mur comme un tableau.", featured: false },
+  { id: 8, name: "Ampli Home Cinéma 9.4.6", category: "electronique", type: "Audio", price: 495000, oldPrice: null, brand: "Denon", rating: 4.9, reviews: 31, badge: "limited", isNew: false, image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&auto=format&q=80", desc: "110W × 9 canaux, Dolby Atmos, 8K HDMI. La puissance au service de l'émotion.", featured: true },
+  { id: 9, name: "Enceinte Bluetooth Premium", category: "electronique", type: "Audio", price: 98000, oldPrice: 125000, brand: "Bang & Olufsen", rating: 4.6, reviews: 104, badge: "promo", isNew: false, image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600&auto=format&q=80", desc: "360° sonore, aluminium brossé, 24h autonomie. Le luxe portatif.", featured: false },
+  { id: 10, name: "TV QLED 65\" 4K 120Hz", category: "electronique", type: "TV", price: 545000, oldPrice: 680000, brand: "Samsung", rating: 4.5, reviews: 142, badge: "promo", isNew: false, image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=600&auto=format&q=80", desc: "Quantum Matrix Pro, 120Hz, VRR, ALLM. Gaming et cinéma au sommet.", featured: false },
+
+  // CUISINE
+  { id: 11, name: "Set Couteaux Damas VG-10 — 7 pièces", category: "cuisine", type: "Coutellerie", price: 92500, oldPrice: 145000, brand: "Miyabi", rating: 4.9, reviews: 87, badge: "limited", isNew: false, image: "https://images.unsplash.com/photo-1593617998165-440faf3e3cdd?w=600&auto=format&q=80", desc: "Acier damas 67 couches, manche pakkawood noir. La coutellerie japonaise au sommet.", featured: true },
+  { id: 12, name: "Poêle Royale Titane Céramique 28cm", category: "cuisine", type: "Poêles", price: 54900, oldPrice: null, brand: "De Buyer", rating: 4.8, reviews: 63, badge: "new", isNew: true, image: "https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?w=600&auto=format&q=80", desc: "Revêtement PTFE 5 couches, compatible induction, fond renforcé. Cuisinez sans compromis.", featured: false },
+  { id: 13, name: "Robot Pâtissier Pro 5.5L", category: "cuisine", type: "Robots", price: 278000, oldPrice: 397000, brand: "KitchenAid", rating: 4.9, reviews: 215, badge: "promo", isNew: false, image: "https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=600&auto=format&q=80", desc: "Motor DC 574W, 10 vitesses, bol inox 5.5L. Le robot des chefs professionnels.", featured: true },
+  { id: 14, name: "Cocotte en Fonte Émaillée 24cm", category: "cuisine", type: "Cocottes", price: 87500, oldPrice: null, brand: "Le Creuset", rating: 4.7, reviews: 178, badge: null, isNew: false, image: "https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=600&auto=format&q=80", desc: "Fonte émaillée grenat, couvercle à picots, compatible four 260°C. L'icône culinaire.", featured: false },
+  { id: 15, name: "Plaque Induction 3 Feux Bridge 80cm", category: "cuisine", type: "Plaques", price: 345000, oldPrice: null, brand: "Bosch", rating: 4.8, reviews: 44, badge: "new", isNew: true, image: "https://images.unsplash.com/photo-1528740561666-dc2479dc08ab?w=600&auto=format&q=80", desc: "Zone bridge 3800W, minuterie intégrée, 17 niveaux de puissance. Cuisson de précision.", featured: true },
+  { id: 16, name: "Machine Expresso Barista Pro", category: "cuisine", type: "Machines à café", price: 189000, oldPrice: 235000, brand: "De'Longhi", rating: 4.6, reviews: 93, badge: "promo", isNew: false, image: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=600&auto=format&q=80", desc: "19 bars, broyeur intégré, buse vapeur professionnelle. Le café parfait à domicile.", featured: false },
+
+  // ELECTROMENAGER
+  { id: 17, name: "Réfrigérateur Américain 635L WiFi", category: "electromenager", type: "Réfrigérateurs", price: 1290000, oldPrice: null, brand: "Samsung", rating: 4.9, reviews: 67, badge: "limited", isNew: false, image: "https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=600&auto=format&q=80", desc: "Family Hub, distributeur d'eau, No Frost total, A+++. Le réfrigérateur du futur.", featured: true },
+  { id: 18, name: "Lave-linge Frontal 9kg Inverter", category: "electromenager", type: "Lave-linge", price: 499000, oldPrice: 620000, brand: "Miele", rating: 4.8, reviews: 89, badge: "promo", isNew: false, image: "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=600&auto=format&q=80", desc: "1400tr/min, 1600 cycles garantis, TwinDos détergent. La référence qualité allemande.", featured: true },
+  { id: 19, name: "Lave-vaisselle 15 Couverts 38dB", category: "electromenager", type: "Lave-vaisselle", price: 645000, oldPrice: null, brand: "Bosch", rating: 4.7, reviews: 51, badge: "new", isNew: true, image: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=600&auto=format&q=80", desc: "38dB ultra-silencieux, 15 couverts, AutoOpen, A+++. Le silence du luxe.", featured: false },
+  { id: 20, name: "Four Encastrable Pyrolyse 73L", category: "electromenager", type: "Fours", price: 375000, oldPrice: 455000, brand: "Neff", rating: 4.8, reviews: 72, badge: "promo", isNew: false, image: "https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=600&auto=format&q=80", desc: "Chaleur tournante, pyrolyse, 11 modes de cuisson, porte froide. Cuisine professionnelle.", featured: false },
+
+  // SALON
+  { id: 21, name: "Canapé Modulable Cuir Pleine Fleur", category: "salon", type: "Canapés", price: 1850000, oldPrice: null, brand: "Roche Bobois", rating: 4.9, reviews: 28, badge: "limited", isNew: false, image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&auto=format&q=80", desc: "Cuir pleine fleur teinté, structure chêne, modulable 6 éléments. Sculpture vivante.", featured: true },
+  { id: 22, name: "Table Basse Marbre & Laiton", category: "salon", type: "Tables", price: 485000, oldPrice: 590000, brand: "Flos", rating: 4.7, reviews: 34, badge: "promo", isNew: false, image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&auto=format&q=80", desc: "Plateau marbre Calacatta, pieds laiton brossé. L'alliance des matières nobles.", featured: false },
+
+  // SMARTHOME
+  { id: 23, name: "Hub Domotique Premium", category: "smarthome", type: "Hubs", price: 125000, oldPrice: null, brand: "Philips Hue", rating: 4.6, reviews: 55, badge: "new", isNew: true, image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&auto=format&q=80", desc: "Contrôle 100 appareils, compatible Alexa/Google, Matter. La maison qui vous comprend.", featured: false },
+  { id: 24, name: "Kit Éclairage Ambiance Premium", category: "smarthome", type: "Éclairage", price: 89000, oldPrice: 115000, brand: "Philips Hue", rating: 4.5, reviews: 98, badge: "promo", isNew: false, image: "https://images.unsplash.com/photo-1513506003901-1e6a35a569d1?w=600&auto=format&q=80", desc: "16M de couleurs, sync TV et musique, 6 ampoules E27. L'ambiance sur mesure.", featured: false },
+];
+
+// ══════════════════════════════════════════
+//  CATEGORY CONFIGS
+// ══════════════════════════════════════════
+const categoryConfig = {
+  electronique: { title: "Électronique", titleEm: "Premium", desc: "Découvrez notre sélection exclusive de téléviseurs OLED, systèmes audio haut de gamme et équipements home cinéma. Technologie de pointe, design d'exception.", icon: "bi-tv", eyebrow: "Tech & Innovation" },
+  cuisine:       { title: "Cuisine", titleEm: "d'Exception", desc: "Ustensiles forgés, robots pâtissiers professionnels, plaques à induction. L'excellence culinaire pour les passionnés et les chefs.", icon: "bi-egg-fried", eyebrow: "Art Culinaire" },
+  electromenager:{ title: "Électroménager", titleEm: "Silencieux & Connecté", desc: "Réfrigérateurs connectés, lave-linge inverter, lave-vaisselle ultrasilencieux. Technologie allemande, design scandinave, fiabilité absolue.", icon: "bi-house-fill", eyebrow: "Haute Performance" },
+  salon:         { title: "Salon", titleEm: "Prestige", desc: "Mobilier d'exception, luminaires design, objets décoratifs rares. Créez un intérieur qui vous ressemble.", icon: "bi-lamp-fill", eyebrow: "Design Intérieur" },
+  smarthome:     { title: "Smart", titleEm: "Home", desc: "Domotique, éclairage intelligent, sécurité connectée. Votre maison, pilotée depuis votre poche.", icon: "bi-wifi", eyebrow: "Maison Connectée" },
+};
+
+// ══════════════════════════════════════════
+//  APP STATE
+// ══════════════════════════════════════════
+let state = {
+  currentCategory: 'electronique',
+  sortBy: 'default',
+  activeTypes: [],
+  activeBrands: [],
+  maxPrice: 1500000,
+  currentPage: 1,
+  perPage: 9,
+  viewMode: 'grid',
+  cartCount: 0,
+};
+
+// ══════════════════════════════════════════
+//  INIT FROM URL PARAM
+// ══════════════════════════════════════════
+function init() {
+  const params = new URLSearchParams(window.location.search);
+  const cat = params.get('cat') || 'electronique';
+  state.currentCategory = cat;
+  loadCategory(cat);
+}
+
+// ══════════════════════════════════════════
+//  LOAD CATEGORY
+// ══════════════════════════════════════════
+function loadCategory(cat) {
+  state.currentCategory = cat;
+  state.activeTypes = [];
+  state.activeBrands = [];
+  state.currentPage = 1;
+  state.maxPrice = 1500000;
+
+  const cfg = categoryConfig[cat] || categoryConfig.electronique;
+  document.title = `DPHOUSE — ${cfg.title} ${cfg.titleEm}`;
+  document.getElementById('catEyebrow').textContent = cfg.eyebrow;
+  document.getElementById('catTitle').innerHTML = `${cfg.title} <em>${cfg.titleEm}</em>`;
+  document.getElementById('catDesc').textContent = cfg.desc;
+  document.getElementById('catIcon').className = `bi ${cfg.icon} cat-hero-icon`;
+  document.getElementById('breadcrumbActive').textContent = `${cfg.title} ${cfg.titleEm}`;
+
+  // active nav
+  document.querySelectorAll('.main-nav .nav-link[data-cat]').forEach(a => {
+    a.classList.toggle('active', a.dataset.cat === cat);
+  });
+
+  buildSidebarCategories(cat);
+  buildTypeFilters(cat);
+  buildBrands(cat);
+  renderProducts();
+}
+
+// ══════════════════════════════════════════
+//  BUILD SIDEBAR CATEGORIES
+// ══════════════════════════════════════════
+function buildSidebarCategories(activeCat) {
+  const container = document.getElementById('sidebarCats');
+  const cats = Object.keys(categoryConfig);
+  container.innerHTML = cats.map(c => {
+    const cfg = categoryConfig[c];
+    const count = products.filter(p => p.category === c).length;
+    const isActive = c === activeCat;
+    return `<div class="brand-item ${isActive ? 'checked' : ''}" onclick="loadCategory('${c}')">
+      <div class="brand-checkbox">${isActive ? '<i class="bi bi-check2"></i>' : ''}</div>
+      <span class="brand-label">${cfg.title} ${cfg.titleEm}</span>
+      <span class="brand-count">${count}</span>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════
+//  BUILD TYPE FILTERS
+// ══════════════════════════════════════════
+function buildTypeFilters(cat) {
+  const types = [...new Set(products.filter(p => p.category === cat).map(p => p.type))];
+  const container = document.getElementById('typeFilters');
+  container.innerHTML = types.map(t => `<span class="filter-tag" onclick="toggleType('${t}', this)">${t}</span>`).join('');
+}
+
+function toggleType(type, el) {
+  el.classList.toggle('active');
+  if (el.classList.contains('active')) { if (!state.activeTypes.includes(type)) state.activeTypes.push(type); }
+  else { state.activeTypes = state.activeTypes.filter(t => t !== type); }
+  state.currentPage = 1;
+  renderProducts();
+}
+
+// ══════════════════════════════════════════
+//  BUILD BRANDS
+// ══════════════════════════════════════════
+function buildBrands(cat) {
+  const brands = [...new Set(products.filter(p => p.category === cat).map(p => p.brand))];
+  const container = document.getElementById('sidebarBrands');
+  container.innerHTML = brands.map(b => {
+    const count = products.filter(p => p.category === cat && p.brand === b).length;
+    return `<div class="brand-item" onclick="toggleBrand('${b}', this)">
+      <div class="brand-checkbox"></div>
+      <span class="brand-label">${b}</span>
+      <span class="brand-count">${count}</span>
+    </div>`;
+  }).join('');
+}
+
+function toggleBrand(brand, el) {
+  el.classList.toggle('checked');
+  const cb = el.querySelector('.brand-checkbox');
+  if (el.classList.contains('checked')) {
+    cb.innerHTML = '<i class="bi bi-check2"></i>';
+    if (!state.activeBrands.includes(brand)) state.activeBrands.push(brand);
+  } else {
+    cb.innerHTML = '';
+    state.activeBrands = state.activeBrands.filter(b => b !== brand);
+  }
+  state.currentPage = 1;
+  renderProducts();
+}
+
+// ══════════════════════════════════════════
+//  PRICE SLIDER
+// ══════════════════════════════════════════
+const priceSlider = document.getElementById('priceSlider');
+priceSlider.addEventListener('input', function() {
+  const pct = (this.value / this.max) * 100;
+  this.style.setProperty('--pct', pct + '%');
+  document.getElementById('priceMax').textContent = formatPrice(+this.value);
+});
+function applyPriceFilter() {
+  state.maxPrice = +priceSlider.value;
+  state.currentPage = 1;
+  renderProducts();
+}
+
+// ══════════════════════════════════════════
+//  SORT
+// ══════════════════════════════════════════
+function applySort() {
+  state.sortBy = document.getElementById('sortSelect').value;
+  renderProducts();
+}
+
+// ══════════════════════════════════════════
+//  VIEW MODE
+// ══════════════════════════════════════════
+function setView(mode) {
+  state.viewMode = mode;
+  document.getElementById('gridViewBtn').classList.toggle('active', mode === 'grid');
+  document.getElementById('listViewBtn').classList.toggle('active', mode === 'list');
+  document.getElementById('productsGrid').classList.toggle('list-view', mode === 'list');
+}
+
+// ══════════════════════════════════════════
+//  FILTER & SORT PRODUCTS
+// ══════════════════════════════════════════
+function getFilteredProducts() {
+  let filtered = products.filter(p => p.category === state.currentCategory);
+  if (state.activeTypes.length > 0) filtered = filtered.filter(p => state.activeTypes.includes(p.type));
+  if (state.activeBrands.length > 0) filtered = filtered.filter(p => state.activeBrands.includes(p.brand));
+  filtered = filtered.filter(p => p.price <= state.maxPrice);
+
+  switch (state.sortBy) {
+    case 'price-asc':  filtered.sort((a, b) => a.price - b.price); break;
+    case 'price-desc': filtered.sort((a, b) => b.price - a.price); break;
+    case 'newest':     filtered.sort((a, b) => b.isNew - a.isNew); break;
+    case 'rating':     filtered.sort((a, b) => b.rating - a.rating); break;
+    default:           filtered.sort((a, b) => b.reviews - a.reviews);
+  }
+  return filtered;
+}
+
+// ══════════════════════════════════════════
+//  RENDER PRODUCTS
+// ══════════════════════════════════════════
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  const emptyState = document.getElementById('emptyState');
+  const resultCount = document.getElementById('resultCount');
+  const statCount = document.getElementById('statCount');
+
+  const filtered = getFilteredProducts();
+  const total = filtered.length;
+  const start = (state.currentPage - 1) * state.perPage;
+  const paginated = filtered.slice(start, start + state.perPage);
+
+  resultCount.textContent = total;
+  statCount.textContent = products.filter(p => p.category === state.currentCategory).length;
+
+  if (total === 0) {
+    grid.innerHTML = '';
+    emptyState.classList.remove('d-none');
+    document.getElementById('paginationWrap').innerHTML = '';
+    return;
+  }
+  emptyState.classList.add('d-none');
+
+  // Show skeleton briefly
+  grid.innerHTML = Array(Math.min(paginated.length, 6)).fill(0).map(() => `
+    <div class="${state.viewMode === 'grid' ? 'col-lg-4 col-md-6 col-6' : 'col-12'}">
+      <div class="prod-card"><div class="skeleton skel-img"></div><div class="p-3"><div class="skeleton skel-line short"></div><div class="skeleton skel-line med mt-2"></div><div class="skeleton skel-line short mt-2"></div></div></div>
+    </div>`).join('');
+
+  setTimeout(() => {
+    grid.innerHTML = paginated.map((p, i) => renderCard(p, i)).join('');
+    if (state.viewMode === 'list') grid.classList.add('list-view');
+    else grid.classList.remove('list-view');
+
+    // Reveal animation
+    grid.querySelectorAll('.reveal').forEach((el, i) => {
+      setTimeout(() => el.classList.add('in'), i * 80);
+    });
+
+    buildPagination(total);
+    setupScrollReveal();
+  }, 300);
+}
+
+function renderCard(p, i) {
+  const badgeHtml = p.badge
+    ? `<span class="prod-badge ${p.badge === 'promo' ? 'badge-promo' : p.badge === 'new' ? 'badge-new' : p.badge === 'limited' ? 'badge-limited' : 'badge-top'}">
+        ${p.badge === 'promo' ? (p.oldPrice ? '-' + Math.round((1 - p.price/p.oldPrice)*100) + '%' : 'Promo') : p.badge === 'new' ? 'Nouveau' : p.badge === 'limited' ? 'Éd. Limitée' : 'Top Vente'}
+       </span>` : '';
+
+  const stars = Array.from({length: 5}, (_, j) =>
+    `<i class="bi bi-star${j < Math.floor(p.rating) ? '-fill' : (p.rating % 1 > 0 && j === Math.floor(p.rating) ? '-half' : '')}"></i>`).join('');
+
+  const colClass = state.viewMode === 'grid' ? 'col-lg-4 col-md-6 col-6' : 'col-12';
+
+  return `
+  <div class="${colClass} reveal delay-${(i % 4) + 1}">
+    <div class="prod-card" data-id="${p.id}">
+      <div class="prod-img-wrap">
+        ${badgeHtml}
+        <button class="prod-wishlist" onclick="addWishlist(event, ${p.id})"><i class="bi bi-heart"></i></button>
+        <img src="${p.image}" alt="${p.name}" class="prod-img" loading="lazy">
+        <div class="prod-overlay"></div>
+        <a href="dphouse-detail.html?id=${p.id}" class="prod-quick">Voir le produit</a>
+      </div>
+      <div class="prod-body">
+        <div class="prod-category">${p.type} · ${p.brand}</div>
+        <div class="prod-name">${p.name}</div>
+        ${p.desc ? `<div class="prod-desc-short">${p.desc}</div>` : ''}
+        <div class="prod-rating">${stars}<span>(${p.reviews} avis)</span></div>
+        <div class="prod-price-row">
+          <span class="prod-price">${formatPrice(p.price)}</span>
+          ${p.oldPrice ? `<span class="prod-old">${formatPrice(p.oldPrice)}</span>` : ''}
+        </div>
+        <div class="prod-actions">
+          <a href="dphouse-detail.html?id=${p.id}" class="btn-detail"><i class="bi bi-eye"></i> Voir détail</a>
+          <button class="btn-cart-sm" onclick="addToCart(event, ${p.id}, '${p.name.replace(/'/g,"\\'")}')"><i class="bi bi-bag-plus"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ══════════════════════════════════════════
+//  PAGINATION
+// ══════════════════════════════════════════
+function buildPagination(total) {
+  const pages = Math.ceil(total / state.perPage);
+  if (pages <= 1) { document.getElementById('paginationWrap').innerHTML = ''; return; }
+
+  let html = `<button class="page-btn" onclick="changePage(${Math.max(1, state.currentPage - 1)})" ${state.currentPage === 1 ? 'disabled style="opacity:.3"' : ''}><i class="bi bi-chevron-left"></i></button>`;
+  for (let i = 1; i <= pages; i++) {
+    if (i === 1 || i === pages || (i >= state.currentPage - 1 && i <= state.currentPage + 1)) {
+      html += `<button class="page-btn ${i === state.currentPage ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
+    } else if (i === state.currentPage - 2 || i === state.currentPage + 2) {
+      html += `<span style="color:#444;display:flex;align-items:center;padding:0 4px;">…</span>`;
+    }
+  }
+  html += `<button class="page-btn" onclick="changePage(${Math.min(pages, state.currentPage + 1)})" ${state.currentPage === pages ? 'disabled style="opacity:.3"' : ''}><i class="bi bi-chevron-right"></i></button>`;
+  document.getElementById('paginationWrap').innerHTML = html;
+}
+
+function changePage(n) {
+  state.currentPage = n;
+  renderProducts();
+  window.scrollTo({ top: document.querySelector('.products-section').offsetTop - 100, behavior: 'smooth' });
+}
+
+// ══════════════════════════════════════════
+//  ACTIONS
+// ══════════════════════════════════════════
+function addToCart(e, id, name) {
+  e.preventDefault();
+  e.stopPropagation();
+  state.cartCount++;
+  document.getElementById('cartCount').textContent = state.cartCount;
+  const btn = e.currentTarget;
+  btn.innerHTML = '<i class="bi bi-check-lg"></i>';
+  btn.style.background = '#1a5c1a';
+  setTimeout(() => { btn.innerHTML = '<i class="bi bi-bag-plus"></i>'; btn.style.background = ''; }, 1500);
+  showToast(name, 'Ajouté à votre panier');
+}
+
+function addWishlist(e, id) {
+  e.preventDefault();
+  e.stopPropagation();
+  const btn = e.currentTarget;
+  btn.innerHTML = btn.innerHTML.includes('fill') ? '<i class="bi bi-heart"></i>' : '<i class="bi bi-heart-fill"></i>';
+  btn.style.color = btn.innerHTML.includes('fill') ? 'var(--burgundy-bright)' : '';
+  showToast('Favoris', btn.innerHTML.includes('fill') ? 'Ajouté à vos favoris' : 'Retiré des favoris');
+}
+
+function resetFilters() {
+  state.activeTypes = [];
+  state.activeBrands = [];
+  state.maxPrice = 1500000;
+  state.sortBy = 'default';
+  document.getElementById('sortSelect').value = 'default';
+  document.getElementById('priceSlider').value = 1500000;
+  document.getElementById('priceMax').textContent = '1 500 000 FCFA';
+  document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.brand-item').forEach(t => { t.classList.remove('checked'); const cb = t.querySelector('.brand-checkbox'); if(cb) cb.innerHTML = ''; });
+  renderProducts();
+}
+
+// ══════════════════════════════════════════
+//  TOAST
+// ══════════════════════════════════════════
+let toastTimer;
+function showToast(title, sub) {
+  const toast = document.getElementById('dpToast');
+  document.getElementById('toastTitle').textContent = title;
+  document.getElementById('toastSub').textContent = sub;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// ══════════════════════════════════════════
+//  UTILITIES
+// ══════════════════════════════════════════
+function formatPrice(n) {
+  return n.toLocaleString('fr-FR') + ' FCFA';
+}
+
+function setupScrollReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, { threshold: 0.05 });
+  document.querySelectorAll('.reveal:not(.in)').forEach(el => obs.observe(el));
+}
+
+// Nav category click
+document.querySelectorAll('.main-nav .nav-link[data-cat]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    loadCategory(this.dataset.cat);
+    window.history.pushState({}, '', `?cat=${this.dataset.cat}`);
+  });
+});
+
+// Sticky header
+window.addEventListener('scroll', () => {
+  document.getElementById('mainHeader').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Init
+init();
+</script>
+</body>
+</html>

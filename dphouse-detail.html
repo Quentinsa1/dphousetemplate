@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DPHOUSE — TV OLED 65" 4K</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --void: #050404;
+      --onyx: #0D0B0B;
+      --carbon: #141212;
+      --graphite: #1E1B1B;
+      --smoke: #2A2626;
+      --ash: #3D3838;
+      --burgundy-deep: #5C0F24;
+      --burgundy: #7A1A35;
+      --burgundy-bright: #9B2244;
+      --gold-muted: #9C7A3F;
+      --gold: #C6A15B;
+      --gold-light: #DDB96A;
+      --gold-pale: #F0D49A;
+      --white-soft: #E8E4DC;
+      --glass: rgba(20,18,18,0.88);
+      --ease-out: cubic-bezier(0.16,1,0.3,1);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'DM Sans',sans-serif;background:var(--void);color:var(--white-soft);overflow-x:hidden;}
+    ::-webkit-scrollbar{width:3px;}
+    ::-webkit-scrollbar-track{background:var(--void);}
+    ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--burgundy),var(--gold));border-radius:10px;}
+    h1,h2,h3,h4,.serif{font-family:'Cormorant Garamond',serif;}
+    .gold{color:var(--gold);}
+
+    /* ── TOP BAR ── */
+    .top-bar{background:var(--void);border-bottom:1px solid rgba(198,161,91,0.12);padding:.5rem 0;font-size:.72rem;color:#888;}
+    .top-bar a{color:#888;text-decoration:none;transition:color .2s;}
+    .top-bar a:hover{color:var(--gold);}
+    .top-bar i{color:var(--gold);font-size:.75rem;margin-right:4px;}
+    .free-delivery{background:linear-gradient(90deg,var(--burgundy-deep),var(--burgundy));color:var(--gold-pale)!important;padding:2px 14px;border-radius:30px;font-weight:500;letter-spacing:.04em;}
+    .social-dot{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:1px solid rgba(198,161,91,0.2);border-radius:50%;color:#666;transition:all .3s;font-size:.7rem;}
+    .social-dot:hover{border-color:var(--gold);color:var(--gold);}
+
+    /* ── HEADER ── */
+    .main-header{position:sticky;top:0;z-index:1050;background:var(--glass);backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid rgba(198,161,91,0.12);transition:all .4s ease;padding:.8rem 0;}
+    .main-header.scrolled{padding:.5rem 0;background:rgba(5,4,4,.96);border-bottom-color:rgba(198,161,91,.25);}
+    .logo-wrap{text-decoration:none;display:inline-block;}
+    .logo-main{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;letter-spacing:.12em;background:linear-gradient(135deg,#fff 30%,var(--gold) 70%,var(--gold-light) 100%);background-clip:text;-webkit-background-clip:text;color:transparent;line-height:1;}
+    .logo-sub{font-family:'DM Sans',sans-serif;font-size:.55rem;letter-spacing:.35em;color:var(--gold-muted);text-transform:uppercase;margin-top:2px;display:block;}
+    .search-wrap{display:flex;align-items:center;background:var(--carbon);border-radius:100px;border:1px solid var(--smoke);overflow:hidden;transition:border-color .3s;}
+    .search-wrap:focus-within{border-color:rgba(198,161,91,.5);box-shadow:0 0 0 3px rgba(198,161,91,.08);}
+    .search-cat-btn{background:none;border:none;color:#666;font-size:.75rem;padding:.6rem 1rem;border-right:1px solid var(--smoke);display:flex;align-items:center;gap:4px;white-space:nowrap;}
+    .search-input{background:transparent;border:none;color:var(--white-soft);padding:.65rem 1rem;font-size:.85rem;flex:1;outline:none;font-family:'DM Sans',sans-serif;}
+    .search-input::placeholder{color:#555;}
+    .search-submit{background:var(--burgundy);border:none;color:var(--gold-pale);padding:.65rem 1.3rem;font-size:.8rem;font-weight:500;transition:background .2s;}
+    .search-submit:hover{background:var(--burgundy-bright);}
+    .header-action{display:flex;flex-direction:column;align-items:center;color:#aaa;text-decoration:none;font-size:.65rem;letter-spacing:.05em;text-transform:uppercase;gap:3px;transition:color .2s;}
+    .header-action i{font-size:1.15rem;color:var(--gold);}
+    .header-action:hover{color:var(--gold);}
+    .cart-badge{position:absolute;top:-4px;right:-6px;background:var(--burgundy-bright);color:white;font-size:.6rem;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;}
+
+    /* ── NAV ── */
+    .main-nav{background:var(--onyx);border-bottom:1px solid rgba(198,161,91,0.1);}
+    .main-nav .nav-link{font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#888;padding:.9rem 1.1rem;position:relative;transition:color .2s;}
+    .main-nav .nav-link::after{content:'';position:absolute;bottom:0;left:50%;right:50%;height:1.5px;background:var(--gold);transition:all .3s var(--ease-out);}
+    .main-nav .nav-link:hover{color:var(--gold);}
+    .main-nav .nav-link:hover::after{left:1.1rem;right:1.1rem;}
+    .main-nav .nav-link.active::after{left:1.1rem;right:1.1rem;}
+    .main-nav .nav-link.active{color:var(--gold-light);}
+    .nav-gem{background:linear-gradient(90deg,var(--burgundy-deep),var(--burgundy));color:var(--gold-pale)!important;padding:.3rem 1rem;border-radius:30px;font-size:.68rem;}
+    .nav-gem::after{display:none!important;}
+
+    /* ── BREADCRUMB ── */
+    .breadcrumb-section{background:var(--onyx);border-bottom:1px solid rgba(198,161,91,.08);padding:.8rem 0;}
+    .breadcrumb-item a{color:#666;text-decoration:none;font-size:.78rem;transition:color .2s;}
+    .breadcrumb-item a:hover{color:var(--gold);}
+    .breadcrumb-item.active{color:var(--gold);font-size:.78rem;}
+    .breadcrumb-item+.breadcrumb-item::before{color:#444;}
+
+    /* ══════════════════════════════════
+       PRODUCT DETAIL MAIN
+    ══════════════════════════════════ */
+    .product-detail{padding:3rem 0 5rem;}
+
+    /* ── GALLERY ── */
+    .gallery-section{position:sticky;top:90px;}
+    .main-img-wrap{position:relative;background:var(--carbon);border:1px solid var(--smoke);border-radius:24px;overflow:hidden;aspect-ratio:1;cursor:zoom-in;}
+    .main-img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease-out);}
+    .main-img-wrap:hover .main-img{transform:scale(1.08);}
+    .main-img-zoom{position:absolute;inset:0;background:rgba(5,4,4,0);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;pointer-events:none;}
+    .main-img-wrap:hover .main-img-zoom{opacity:1;}
+    .zoom-icon{width:48px;height:48px;background:rgba(13,11,11,.85);border:1px solid rgba(198,161,91,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1.1rem;}
+    .main-badge{position:absolute;top:1rem;left:1rem;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 12px;border-radius:30px;z-index:2;}
+    .main-wishlist{position:absolute;top:1rem;right:1rem;width:38px;height:38px;background:rgba(13,11,11,.85);backdrop-filter:blur(8px);border:1px solid var(--smoke);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#555;font-size:1rem;cursor:pointer;transition:all .3s;z-index:2;}
+    .main-wishlist:hover,.main-wishlist.active{border-color:var(--burgundy-bright);color:var(--burgundy-bright);}
+
+    /* THUMBNAILS */
+    .thumbnails{display:flex;gap:.65rem;margin-top:1rem;flex-wrap:wrap;}
+    .thumb{width:72px;height:72px;border-radius:12px;overflow:hidden;cursor:pointer;border:2px solid var(--smoke);transition:all .25s;flex-shrink:0;}
+    .thumb img{width:100%;height:100%;object-fit:cover;}
+    .thumb:hover{border-color:rgba(198,161,91,.4);}
+    .thumb.active{border-color:var(--gold);box-shadow:0 0 0 2px rgba(198,161,91,.2);}
+
+    /* SHARE + MISC */
+    .product-meta{display:flex;align-items:center;gap:1rem;margin-top:1.2rem;flex-wrap:wrap;}
+    .meta-share{display:flex;align-items:center;gap:.5rem;font-size:.72rem;color:#555;}
+    .share-btn{width:30px;height:30px;background:var(--graphite);border:1px solid var(--smoke);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#555;font-size:.75rem;transition:all .25s;cursor:pointer;}
+    .share-btn:hover{border-color:rgba(198,161,91,.4);color:var(--gold);}
+    .view-count{font-size:.72rem;color:#444;display:flex;align-items:center;gap:5px;}
+    .view-count i{color:var(--gold-muted);}
+
+    /* ── PRODUCT INFO PANEL ── */
+    .info-panel{}
+    .prod-eyebrow{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;}
+    .prod-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:600;line-height:1.15;color:#fff;margin-bottom:.8rem;}
+    .rating-row{display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem;}
+    .stars{display:flex;gap:3px;}
+    .stars i{color:var(--gold);font-size:.85rem;}
+    .rating-score{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--gold);}
+    .rating-count{font-size:.78rem;color:#666;}
+    .rating-link{font-size:.75rem;color:var(--gold-muted);text-decoration:underline;cursor:pointer;transition:color .2s;}
+    .rating-link:hover{color:var(--gold);}
+    .price-block{background:var(--carbon);border:1px solid var(--smoke);border-radius:18px;padding:1.3rem 1.5rem;margin-bottom:1.5rem;}
+    .price-main{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:600;color:var(--gold);line-height:1;}
+    .price-old{font-size:.95rem;color:#444;text-decoration:line-through;margin-left:.5rem;}
+    .price-save{font-size:.75rem;background:linear-gradient(90deg,var(--burgundy-deep),var(--burgundy));color:var(--gold-pale);padding:3px 10px;border-radius:20px;margin-left:.5rem;}
+    .price-monthly{font-size:.78rem;color:#666;margin-top:.4rem;}
+    .price-monthly span{color:var(--gold-light);font-weight:500;}
+    .stock-row{display:flex;align-items:center;gap:.5rem;font-size:.78rem;margin-bottom:1.5rem;}
+    .stock-dot{width:8px;height:8px;border-radius:50%;background:#2ecc71;box-shadow:0 0 6px rgba(46,204,113,.4);flex-shrink:0;}
+    .stock-dot.low{background:#f39c12;box-shadow:0 0 6px rgba(243,156,18,.4);}
+    .stock-label{color:#888;}
+    .stock-value{color:var(--white-soft);font-weight:500;}
+
+    /* SHORT DESC */
+    .short-desc{font-size:.88rem;color:#777;line-height:1.8;border-left:2px solid rgba(198,161,91,.3);padding-left:1rem;margin-bottom:1.5rem;font-style:italic;}
+
+    /* SPECS QUICK */
+    .specs-quick{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1.5rem;}
+    .spec-chip{background:var(--graphite);border:1px solid var(--smoke);border-radius:10px;padding:.55rem .9rem;display:flex;align-items:center;gap:.6rem;transition:border-color .25s;}
+    .spec-chip:hover{border-color:rgba(198,161,91,.25);}
+    .spec-chip i{color:var(--gold-muted);font-size:.9rem;flex-shrink:0;}
+    .spec-chip-label{font-size:.65rem;color:#555;letter-spacing:.08em;text-transform:uppercase;display:block;line-height:1;}
+    .spec-chip-value{font-size:.78rem;color:var(--white-soft);font-weight:500;display:block;margin-top:1px;}
+
+    /* QUANTITY + ACTIONS */
+    .actions-block{margin-bottom:1.5rem;}
+    .qty-row{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem;}
+    .qty-label{font-size:.72rem;color:#666;letter-spacing:.1em;text-transform:uppercase;}
+    .qty-control{display:flex;align-items:center;background:var(--graphite);border:1px solid var(--smoke);border-radius:100px;overflow:hidden;}
+    .qty-btn{width:36px;height:36px;background:none;border:none;color:#888;font-size:1rem;cursor:pointer;transition:color .2s;display:flex;align-items:center;justify-content:center;}
+    .qty-btn:hover{color:var(--gold);}
+    .qty-num{width:44px;text-align:center;font-size:.9rem;font-weight:600;color:var(--white-soft);}
+    .btn-buy-now{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--gold-muted),var(--gold),var(--gold-light));background-size:200%;background-position:0%;color:#0a0804;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.9rem 1.5rem;border-radius:100px;border:none;cursor:pointer;transition:all .4s var(--ease-out);flex:1;}
+    .btn-buy-now:hover{background-position:100%;transform:translateY(-2px);box-shadow:0 12px 40px rgba(198,161,91,.3);}
+    .btn-cart-main{display:flex;align-items:center;justify-content:center;gap:8px;background:transparent;border:1.5px solid rgba(198,161,91,.4);color:var(--gold-light);font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.9rem 1.5rem;border-radius:100px;cursor:pointer;transition:all .3s;flex:1;}
+    .btn-cart-main:hover{background:rgba(198,161,91,.08);border-color:var(--gold);}
+
+    /* DELIVERY INFO */
+    .delivery-cards{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:1.5rem;}
+    .del-card{background:var(--graphite);border:1px solid var(--smoke);border-radius:12px;padding:.8rem;display:flex;align-items:flex-start;gap:.7rem;}
+    .del-icon{font-size:1.2rem;color:var(--gold-muted);flex-shrink:0;margin-top:1px;}
+    .del-title{font-size:.78rem;font-weight:600;color:var(--white-soft);margin-bottom:1px;}
+    .del-sub{font-size:.68rem;color:#555;line-height:1.45;}
+
+    /* ══════════════════════════════════
+       TABS SECTION
+    ══════════════════════════════════ */
+    .tabs-section{padding:4rem 0;}
+    .dp-tabs{display:flex;gap:.5rem;border-bottom:1px solid var(--smoke);margin-bottom:2.5rem;flex-wrap:wrap;}
+    .dp-tab{background:none;border:none;border-bottom:2px solid transparent;padding:.8rem 1.5rem;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#555;cursor:pointer;transition:all .25s;margin-bottom:-1px;}
+    .dp-tab:hover{color:var(--gold-light);}
+    .dp-tab.active{color:var(--gold);border-bottom-color:var(--gold);}
+    .dp-tab-content{display:none;}
+    .dp-tab-content.active{display:block;}
+
+    /* DESCRIPTION */
+    .desc-section-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:#fff;margin-bottom:1rem;}
+    .desc-text{font-size:.88rem;color:#777;line-height:1.9;margin-bottom:1.5rem;}
+    .desc-text strong{color:var(--white-soft);}
+    .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1.5rem;}
+    .feature-item{background:var(--carbon);border:1px solid var(--smoke);border-radius:16px;padding:1.3rem;transition:border-color .3s;}
+    .feature-item:hover{border-color:rgba(198,161,91,.3);}
+    .feature-icon{font-size:1.5rem;color:var(--gold-muted);margin-bottom:.7rem;}
+    .feature-title{font-size:.82rem;font-weight:600;color:var(--white-soft);margin-bottom:.3rem;}
+    .feature-sub{font-size:.75rem;color:#555;line-height:1.5;}
+
+    /* SPECS TABLE */
+    .specs-table{width:100%;border-collapse:collapse;}
+    .specs-table tr{border-bottom:1px solid rgba(255,255,255,.04);}
+    .specs-table tr:last-child{border-bottom:none;}
+    .specs-table th{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--gold-light);padding:.9rem 1rem;background:var(--carbon);text-align:left;width:40%;}
+    .specs-table td{font-size:.82rem;color:#aaa;padding:.9rem 1rem;background:var(--graphite);}
+    .specs-table tr:nth-child(even) th{background:#121010;}
+    .specs-table tr:nth-child(even) td{background:#191616;}
+    .specs-group-header{background:var(--burgundy-deep)!important;color:var(--gold-pale)!important;font-family:'DM Sans',sans-serif;font-size:.7rem!important;letter-spacing:.15em!important;text-transform:uppercase!important;font-weight:600!important;}
+
+    /* REVIEWS */
+    .review-summary{display:flex;gap:2.5rem;align-items:center;background:var(--carbon);border:1px solid var(--smoke);border-radius:20px;padding:1.8rem;margin-bottom:2rem;flex-wrap:wrap;}
+    .review-big-score{text-align:center;}
+    .big-num{font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:600;color:var(--gold);line-height:1;}
+    .big-stars{display:flex;gap:3px;justify-content:center;margin:.4rem 0;}
+    .big-stars i{color:var(--gold);font-size:1rem;}
+    .big-count{font-size:.75rem;color:#555;}
+    .review-bars{flex:1;min-width:200px;}
+    .bar-row{display:flex;align-items:center;gap:.8rem;margin-bottom:.5rem;}
+    .bar-label{font-size:.72rem;color:#666;width:40px;flex-shrink:0;text-align:right;}
+    .bar-track{flex:1;height:5px;background:var(--smoke);border-radius:3px;overflow:hidden;}
+    .bar-fill{height:100%;background:linear-gradient(90deg,var(--burgundy),var(--gold));border-radius:3px;transition:width 1s var(--ease-out);}
+    .bar-num{font-size:.7rem;color:#555;width:24px;}
+    .review-card{background:var(--carbon);border:1px solid var(--smoke);border-radius:20px;padding:1.5rem;margin-bottom:1.2rem;transition:border-color .3s;}
+    .review-card:hover{border-color:rgba(198,161,91,.2);}
+    .review-header{display:flex;align-items:center;gap:.9rem;margin-bottom:.9rem;}
+    .review-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--burgundy),var(--graphite));border:1px solid rgba(198,161,91,.25);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.1rem;color:var(--gold);flex-shrink:0;}
+    .review-meta{flex:1;}
+    .review-name{font-size:.85rem;font-weight:600;color:var(--white-soft);}
+    .review-date{font-size:.7rem;color:#555;margin-top:1px;}
+    .review-stars{display:flex;gap:2px;}
+    .review-stars i{color:var(--gold);font-size:.75rem;}
+    .review-verified{font-size:.65rem;color:#2ecc71;display:flex;align-items:center;gap:3px;}
+    .review-text{font-size:.82rem;color:#888;line-height:1.75;font-style:italic;}
+    .review-helpful{font-size:.7rem;color:#555;margin-top:.7rem;display:flex;align-items:center;gap:.6rem;}
+    .helpful-btn{background:var(--graphite);border:1px solid var(--smoke);border-radius:20px;padding:2px 10px;cursor:pointer;transition:all .2s;color:#666;}
+    .helpful-btn:hover{border-color:rgba(198,161,91,.3);color:var(--gold);}
+
+    /* ══════════════════════════════════
+       RELATED PRODUCTS
+    ══════════════════════════════════ */
+    .related-section{padding:2rem 0 5rem;background:var(--onyx);border-top:1px solid var(--smoke);}
+    .prod-card{background:var(--carbon);border:1px solid var(--smoke);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;height:100%;transition:all .45s var(--ease-out);position:relative;}
+    .prod-card:hover{transform:translateY(-10px);border-color:rgba(198,161,91,.35);box-shadow:0 28px 56px -16px rgba(0,0,0,.6);}
+    .prod-img-wrap{position:relative;overflow:hidden;height:200px;background:var(--graphite);}
+    .prod-img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out);}
+    .prod-card:hover .prod-img{transform:scale(1.07);}
+    .prod-badge-sm{position:absolute;top:10px;left:10px;font-size:.6rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:30px;}
+    .badge-new{background:var(--burgundy);color:var(--gold-pale);}
+    .badge-promo{background:var(--gold);color:#0a0804;}
+    .badge-limited{background:rgba(13,11,11,.92);border:1px solid var(--gold);color:var(--gold);}
+    .prod-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,4,4,.5) 0%,transparent 40%);opacity:0;transition:opacity .4s;}
+    .prod-card:hover .prod-overlay{opacity:1;}
+    .prod-quick{position:absolute;bottom:1rem;left:50%;transform:translateX(-50%) translateY(10px);white-space:nowrap;background:rgba(198,161,91,.95);color:#0a0804;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.4rem 1.2rem;border-radius:30px;opacity:0;transition:all .35s var(--ease-out);z-index:3;border:none;cursor:pointer;text-decoration:none;}
+    .prod-card:hover .prod-quick{opacity:1;transform:translateX(-50%) translateY(0);}
+    .prod-body{padding:1.2rem;flex:1;display:flex;flex-direction:column;}
+    .prod-cat-sm{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-muted);margin-bottom:.3rem;}
+    .prod-name-sm{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--white-soft);line-height:1.3;margin-bottom:.5rem;flex:1;}
+    .prod-rating-sm{display:flex;align-items:center;gap:.3rem;margin-bottom:.6rem;}
+    .prod-rating-sm i{color:var(--gold);font-size:.68rem;}
+    .prod-rating-sm span{font-size:.7rem;color:#555;}
+    .prod-price-sm{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--gold);margin-bottom:.8rem;}
+    .btn-see-detail{width:100%;background:transparent;border:1px solid rgba(198,161,91,.3);border-radius:100px;padding:.6rem;color:var(--gold-light);font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;transition:all .3s;text-decoration:none;}
+    .btn-see-detail:hover{background:rgba(198,161,91,.08);border-color:var(--gold);}
+
+    /* ── FOOTER ── */
+    .site-footer{background:var(--void);border-top:1px solid rgba(198,161,91,.15);padding:3rem 0 1.5rem;}
+    .footer-bottom{margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid var(--smoke);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:.72rem;color:#444;}
+    .footer-bottom a{color:#555;text-decoration:none;}
+    .footer-links-inline a{font-size:.78rem;color:#555;text-decoration:none;transition:color .2s;}
+    .footer-links-inline a:hover{color:var(--gold);}
+    .footer-tagline{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-muted);font-size:.9rem;}
+
+    /* ── TOAST ── */
+    .dp-toast{position:fixed;bottom:2rem;right:2rem;background:var(--carbon);border:1px solid rgba(198,161,91,.3);border-left:3px solid var(--gold);border-radius:14px;padding:1rem 1.4rem;z-index:9999;display:flex;align-items:center;gap:.8rem;transform:translateY(80px);opacity:0;transition:all .4s var(--ease-out);pointer-events:none;max-width:320px;}
+    .dp-toast.show{transform:translateY(0);opacity:1;}
+    .dp-toast i{color:var(--gold);font-size:1.2rem;}
+    .dp-toast-title{font-size:.82rem;font-weight:600;color:var(--white-soft);}
+    .dp-toast-sub{font-size:.72rem;color:#666;}
+
+    /* ── STICKY ADD TO CART BAR ── */
+    .sticky-buy-bar{position:fixed;bottom:0;left:0;right:0;background:var(--glass);backdrop-filter:blur(20px);border-top:1px solid rgba(198,161,91,.2);padding:.8rem 0;z-index:500;transform:translateY(100%);transition:transform .4s var(--ease-out);}
+    .sticky-buy-bar.show{transform:translateY(0);}
+    .sticky-bar-inner{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;}
+    .sticky-prod-info{flex:1;}
+    .sticky-prod-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:#fff;}
+    .sticky-prod-price{font-size:.85rem;color:var(--gold);}
+    .sticky-actions{display:flex;gap:.8rem;align-items:center;}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out);}
+    .reveal.in{opacity:1;transform:translateY(0);}
+    .reveal-left{opacity:0;transform:translateX(-30px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out);}
+    .reveal-left.in{opacity:1;transform:translateX(0);}
+    .reveal-right{opacity:0;transform:translateX(30px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out);}
+    .reveal-right.in{opacity:1;transform:translateX(0);}
+    .delay-1{transition-delay:.1s;}.delay-2{transition-delay:.2s;}.delay-3{transition-delay:.3s;}.delay-4{transition-delay:.4s;}
+
+    @media(max-width:992px){.gallery-section{position:relative;top:auto;}.sticky-buy-bar{display:none;}}
+    @media(max-width:768px){.specs-quick{grid-template-columns:1fr;}.delivery-cards{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="dp-toast" id="dpToast">
+  <i class="bi bi-check-circle-fill"></i>
+  <div>
+    <div class="dp-toast-title" id="toastTitle">Ajouté au panier</div>
+    <div class="dp-toast-sub" id="toastSub">Produit ajouté avec succès</div>
+  </div>
+</div>
+
+<!-- STICKY BUY BAR -->
+<div class="sticky-buy-bar" id="stickyBar">
+  <div class="container sticky-bar-inner">
+    <div class="sticky-prod-info">
+      <div class="sticky-prod-name" id="stickyName">—</div>
+      <div class="sticky-prod-price" id="stickyPrice">—</div>
+    </div>
+    <div class="sticky-actions">
+      <button class="btn-cart-main" style="padding:.65rem 1.5rem;font-size:.75rem;" onclick="handleAddToCart()"><i class="bi bi-bag-plus me-1"></i> Panier</button>
+      <button class="btn-buy-now" style="padding:.65rem 1.5rem;font-size:.75rem;" onclick="handleBuyNow()"><i class="bi bi-lightning-fill me-1"></i> Acheter</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div class="d-flex gap-3 flex-wrap align-items-center">
+      <a href="tel:+22966789394"><i class="bi bi-telephone-fill"></i>+229 66 78 93 94</a>
+      <a href="mailto:prestige@dphouse.bj"><i class="bi bi-envelope-fill"></i>prestige@dphouse.bj</a>
+      <span class="free-delivery"><i class="bi bi-truck me-1"></i>Livraison offerte dès 250 000 FCFA</span>
+    </div>
+    <div class="d-flex gap-1">
+      <a href="#" class="social-dot"><i class="bi bi-facebook"></i></a>
+      <a href="#" class="social-dot"><i class="bi bi-instagram"></i></a>
+      <a href="#" class="social-dot"><i class="bi bi-whatsapp"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="main-header" id="mainHeader">
+  <div class="container">
+    <div class="row align-items-center gy-3">
+      <div class="col-lg-2 col-md-3 col-6">
+        <a href="dphouse.html" class="logo-wrap">
+          <div class="logo-main">DPHOUSE</div>
+          <span class="logo-sub">Maison d'Exception</span>
+        </a>
+      </div>
+      <div class="col-lg-7 col-md-6 d-none d-md-block">
+        <div class="search-wrap">
+          <button class="search-cat-btn text-white-50" type="button" data-bs-toggle="dropdown">Toutes <i class="bi bi-chevron-down ms-1" style="font-size:.6rem;"></i></button>
+          <ul class="dropdown-menu dropdown-menu-dark">
+            <li><a class="dropdown-item" href="#">Cuisine d'Art</a></li>
+            <li><a class="dropdown-item" href="#">TV & Home Cinéma</a></li>
+            <li><a class="dropdown-item" href="#">Électroménager</a></li>
+          </ul>
+          <input type="text" class="search-input" placeholder="Recherchez votre chef-d'œuvre…">
+          <button class="search-submit"><i class="bi bi-search me-1"></i>Explorer</button>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-3 col-6 d-flex justify-content-end align-items-center gap-4">
+        <a href="#" class="header-action"><i class="bi bi-heart"></i><span>Favoris</span></a>
+        <a href="#" class="header-action"><i class="bi bi-person-circle"></i><span>Compte</span></a>
+        <a href="#" class="header-action position-relative"><i class="bi bi-bag"></i><span class="cart-badge" id="cartCount">0</span><span>Panier</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="main-nav d-none d-lg-block">
+  <div class="container">
+    <ul class="list-unstyled d-flex justify-content-center mb-0 flex-wrap">
+      <li><a href="dphouse.html" class="nav-link">Accueil</a></li>
+      <li><a href="dphouse-category.html?cat=cuisine" class="nav-link">Cuisine d'Exception</a></li>
+      <li><a href="dphouse-category.html?cat=electromenager" class="nav-link">Électroménager</a></li>
+      <li><a href="dphouse-category.html?cat=electronique" class="nav-link active">TV & Audio</a></li>
+      <li><a href="dphouse-category.html?cat=salon" class="nav-link">Salon & Design</a></li>
+      <li><a href="dphouse-category.html?cat=smarthome" class="nav-link">Smart Home</a></li>
+      <li class="d-flex align-items-center px-2"><a href="#" class="nav-link nav-gem"><i class="bi bi-gem me-1"></i>Édition Limitée</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb-section">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0" id="breadcrumbNav">
+        <li class="breadcrumb-item"><a href="dphouse.html"><i class="bi bi-house-fill me-1" style="font-size:.65rem;"></i>Accueil</a></li>
+        <li class="breadcrumb-item"><a href="dphouse-category.html?cat=electronique" id="bcCat">Électronique</a></li>
+        <li class="breadcrumb-item active" id="bcProd">TV OLED 65"</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ PRODUCT DETAIL ═══ -->
+<section class="product-detail">
+  <div class="container">
+    <div class="row g-5">
+
+      <!-- LEFT: GALLERY -->
+      <div class="col-lg-6 reveal-left">
+        <div class="gallery-section">
+          <div class="main-img-wrap" id="mainImgWrap">
+            <span class="main-badge badge-promo" id="mainBadge">−20%</span>
+            <button class="main-wishlist" id="mainWishlist" onclick="toggleWishlist()"><i class="bi bi-heart"></i></button>
+            <img src="" alt="" class="main-img" id="mainImg">
+            <div class="main-img-zoom"><div class="zoom-icon"><i class="bi bi-zoom-in"></i></div></div>
+          </div>
+          <div class="thumbnails" id="thumbnails"></div>
+          <div class="product-meta">
+            <div class="meta-share">
+              <span style="font-size:.7rem;color:#555;letter-spacing:.1em;text-transform:uppercase;">Partager</span>
+              <button class="share-btn"><i class="bi bi-facebook"></i></button>
+              <button class="share-btn"><i class="bi bi-whatsapp"></i></button>
+              <button class="share-btn"><i class="bi bi-link-45deg"></i></button>
+            </div>
+            <div class="view-count"><i class="bi bi-eye-fill"></i><span id="viewCount">—</span> personnes consultent ce produit</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: INFO -->
+      <div class="col-lg-6 reveal-right">
+        <div class="info-panel">
+          <div class="prod-eyebrow" id="prodEyebrow">TV & Home Cinéma</div>
+          <h1 class="prod-title" id="prodTitle">—</h1>
+
+          <div class="rating-row">
+            <div class="stars" id="prodStars"></div>
+            <span class="rating-score" id="prodScore">—</span>
+            <span class="rating-count" id="prodReviews">—</span>
+            <span class="rating-link" onclick="scrollToReviews()">Lire les avis</span>
+          </div>
+
+          <!-- PRICE -->
+          <div class="price-block">
+            <div class="d-flex align-items-baseline flex-wrap gap-2">
+              <span class="price-main" id="prodPrice">—</span>
+              <span class="price-old" id="prodOldPrice" style="display:none;"></span>
+              <span class="price-save" id="prodSave" style="display:none;"></span>
+            </div>
+            <div class="price-monthly">Ou à partir de <span id="prodMonthly">—</span>/mois avec Moni Pay</div>
+          </div>
+
+          <!-- STOCK -->
+          <div class="stock-row">
+            <div class="stock-dot" id="stockDot"></div>
+            <span class="stock-label">Disponibilité :</span>
+            <span class="stock-value" id="stockLabel">En stock — Livraison sous 24-48h à Cotonou</span>
+          </div>
+
+          <!-- SHORT DESC -->
+          <p class="short-desc" id="prodShortDesc">—</p>
+
+          <!-- QUICK SPECS -->
+          <div class="specs-quick" id="quickSpecs"></div>
+
+          <!-- QUANTITY + ACTIONS -->
+          <div class="actions-block">
+            <div class="qty-row">
+              <span class="qty-label">Quantité</span>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="changeQty(-1)"><i class="bi bi-dash"></i></button>
+                <span class="qty-num" id="qtyNum">1</span>
+                <button class="qty-btn" onclick="changeQty(1)"><i class="bi bi-plus"></i></button>
+              </div>
+            </div>
+            <div class="d-flex gap-3">
+              <button class="btn-cart-main" onclick="handleAddToCart()"><i class="bi bi-bag-plus me-1"></i> Ajouter au panier</button>
+              <button class="btn-buy-now" onclick="handleBuyNow()"><i class="bi bi-lightning-fill me-1"></i> Acheter maintenant</button>
+            </div>
+          </div>
+
+          <!-- DELIVERY -->
+          <div class="delivery-cards">
+            <div class="del-card"><i class="bi bi-truck del-icon"></i><div><div class="del-title">Livraison Express</div><div class="del-sub">Gratuite >250k — 24h à Cotonou</div></div></div>
+            <div class="del-card"><i class="bi bi-shield-check del-icon"></i><div><div class="del-title">Garantie 5 ans</div><div class="del-sub">SAV dédié, pièces d'origine</div></div></div>
+            <div class="del-card"><i class="bi bi-arrow-repeat del-icon"></i><div><div class="del-title">Retour 30 jours</div><div class="del-sub">Satisfait ou remboursé</div></div></div>
+            <div class="del-card"><i class="bi bi-credit-card del-icon"></i><div><div class="del-title">Paiement sécurisé</div><div class="del-sub">CB, Mobile Money, Moni Pay</div></div></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ TABS ═══ -->
+<section class="tabs-section">
+  <div class="container">
+    <div class="dp-tabs">
+      <button class="dp-tab active" onclick="showTab('desc', this)">Description</button>
+      <button class="dp-tab" onclick="showTab('specs', this)">Caractéristiques</button>
+      <button class="dp-tab" onclick="showTab('reviews', this)" id="reviewsTab">Avis clients</button>
+    </div>
+
+    <!-- DESCRIPTION TAB -->
+    <div class="dp-tab-content active" id="tab-desc">
+      <div class="row g-5">
+        <div class="col-lg-7">
+          <h3 class="desc-section-title" id="descTitle">—</h3>
+          <p class="desc-text" id="descFull">—</p>
+          <div class="feature-grid" id="featureGrid"></div>
+        </div>
+        <div class="col-lg-5 d-none d-lg-block">
+          <div style="background:var(--carbon);border:1px solid var(--smoke);border-radius:24px;overflow:hidden;height:380px;">
+            <img id="descImg" src="" alt="" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPECS TAB -->
+    <div class="dp-tab-content" id="tab-specs">
+      <table class="specs-table" id="specsTable"></table>
+    </div>
+
+    <!-- REVIEWS TAB -->
+    <div class="dp-tab-content" id="tab-reviews">
+      <div class="review-summary" id="reviewSummary"></div>
+      <div id="reviewsList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ RELATED PRODUCTS ═══ -->
+<section class="related-section">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+      <div>
+        <div style="font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Dans la même gamme</div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:#fff;">Produits <em style="color:var(--gold-light);">Similaires</em></h2>
+      </div>
+      <a href="dphouse-category.html?cat=electronique" style="display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid rgba(198,161,91,.35);border-radius:100px;padding:.7rem 1.4rem;color:var(--gold-light);font-size:.75rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:all .3s;">Voir tout <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-4" id="relatedGrid"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-4">
+      <a href="dphouse.html" class="logo-wrap"><div class="logo-main">DPHOUSE</div><span class="logo-sub">Maison d'Exception</span></a>
+      <div class="footer-links-inline d-flex gap-4">
+        <a href="dphouse.html">Accueil</a>
+        <a href="dphouse-category.html">Catégories</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="#" class="social-dot"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="social-dot"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="social-dot"><i class="bi bi-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DPHOUSE — Maison d'Exception. <a href="#">Mentions légales</a> · <a href="#">CGV</a></span>
+      <span class="footer-tagline">L'excellence, sans compromis.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ══════════════════════════════════════════
+//  PRODUCT DATABASE (shared with category)
+// ══════════════════════════════════════════
+const products = [
+  { id: 1, name: "TV OLED evo 65\" 4K", category: "electronique", type: "TV", price: 795000, oldPrice: 990000, brand: "LG", rating: 4.9, reviews: 128, badge: "promo", isNew: false,
+    images: [
+      "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800&auto=format&q=85",
+      "https://images.unsplash.com/photo-1461151304267-38535e780c79?w=800&auto=format&q=85",
+      "https://images.unsplash.com/photo-1593784991095-a205069470b6?w=800&auto=format&q=85",
+      "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&auto=format&q=85",
+    ],
+    shortDesc: "Processeur IA α9 Gen7, Dolby Atmos, pixel self-lit, bordure 1mm quasi invisible. La technologie OLED evo dans toute sa splendeur.",
+    fullDesc: `La TV OLED evo 65" de LG représente l'aboutissement de <strong>30 ans de recherche sur les technologies d'affichage</strong>. Chaque pixel s'allume et s'éteint individuellement pour des <strong>noirs absolus</strong> et des couleurs d'une fidélité inégalée.\n\nLe processeur IA α9 Gen7 analyse le contenu en temps réel et optimise automatiquement l'image et le son. Il améliore la résolution, réduit le bruit et adapte les couleurs pour chaque type de contenu — film, sport, jeu, documentaire.\n\nAvec son design <strong>Gallery White ultra-fin (1,9mm)</strong>, cette TV disparaît dans votre intérieur. Elle peut s'accrocher au mur comme un tableau, avec ou sans câbles apparents grâce au système de câble unique Zero Connect.`,
+    features: [
+      { icon: "bi-cpu", title: "Processeur IA α9 Gen7", sub: "Intelligence artificielle pour une image parfaite" },
+      { icon: "bi-soundwave", title: "Dolby Atmos 60W", sub: "Son spatial immersif, format 4.2ch" },
+      { icon: "bi-controller", title: "Gaming 4K/144Hz", sub: "VRR, ALLM, G-Sync & FreeSync Premium" },
+      { icon: "bi-house-heart", title: "webOS 24 Smart", sub: "Google, Alexa, HomeKit, Matter" },
+    ],
+    specs: [
+      { group: "Affichage", rows: [["Technologie", "OLED evo"], ["Taille écran", '65" (164 cm)'], ["Résolution", "4K Ultra HD (3840×2160)"], ["Fréquence", "120Hz natif (jusqu'à 144Hz)"], ["HDR", "Dolby Vision IQ, HDR10, HLG"], ["Luminosité max", "1 500 nits (Peak)"], ["Épaisseur", "1,9mm (sans pied)"]] },
+      { group: "Son", rows: [["Puissance", "60W (4.2ch)"], ["Formats audio", "Dolby Atmos, DTS:X"], ["Technologies", "AI Sound Pro, Room Correction"]] },
+      { group: "Connectivité", rows: [["HDMI 2.1", "4× HDMI (dont 3× 48Gbps 4K/144Hz)"], ["USB", "3× USB-A"], ["Wifi", "Wi-Fi 6E (802.11ax)"], ["Bluetooth", "Bluetooth 5.0"], ["Ethernet", "1× Gigabit LAN"]] },
+      { group: "Général", rows: [["Marque", "LG Electronics"], ["Garantie", "5 ans pièces et main-d'œuvre"], ["Consommation", "170W (typ.) / 0,3W (veille)"], ["Poids (sans pied)", "18,5 kg"], ["Poids (avec pied)", "21,2 kg"]] },
+    ],
+    quickSpecs: [
+      { icon: "bi-aspect-ratio", label: "Résolution", value: "4K Ultra HD" },
+      { icon: "bi-speedometer2", label: "Fréquence", value: "120Hz / 144Hz" },
+      { icon: "bi-brightness-high", label: "Luminosité", value: "1 500 nits" },
+      { icon: "bi-wifi", label: "Connectivité", value: "Wi-Fi 6E + BT 5.0" },
+    ],
+    reviewsList: [
+      { name: "Arnaud K.", location: "Cotonou", score: 5, date: "12 Mars 2026", text: "Image absolument sublime, les noirs sont profonds comme jamais. J'ai regardé Dune en 4K Dolby Vision et c'était une expérience inoubliable. La livraison et l'installation se sont faites en 24h, impeccable.", verified: true, helpful: 24 },
+      { name: "Mariam D.", location: "Porto-Novo", score: 5, date: "2 Février 2026", text: "Qualité visuelle époustouflante. Mon salon a complètement changé. Le design ultra-fin donne l'impression d'avoir un tableau sur le mur. Le son est aussi très bon pour une TV. SAV réactif.", verified: true, helpful: 18 },
+      { name: "Jean-Pierre A.", location: "Abomey-Calavi", score: 4, date: "15 Janvier 2026", text: "Produit premium, rien à dire sur la qualité. Je met 4 étoiles car le prix est conséquent mais honnêtement on en a pour son argent. Interface webOS très intuitive. Gaming en 4K/144Hz excellent.", verified: false, helpful: 11 },
+    ],
+    ratingsBreakdown: [72, 38, 12, 4, 2],
+    stock: "En stock — Livraison sous 24-48h à Cotonou",
+    stockLow: false,
+  },
+  { id: 2, name: "TV Neo QLED 75\" 8K", category: "electronique", type: "TV", price: 1190000, oldPrice: null, brand: "Samsung", rating: 4.8, reviews: 94, badge: "limited", isNew: false,
+    images: ["https://images.unsplash.com/photo-1461151304267-38535e780c79?w=800&auto=format&q=85","https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800&auto=format&q=85"],
+    shortDesc: "Mini LED, 8K AI Upscaling, Neo Quantum Matrix Pro, 240Hz. La 8K accessible pour votre salon grand format.", fullDesc: "La Neo QLED QN900D redéfinit les standards de l'affichage haut de gamme avec sa technologie Mini LED de 14ème génération.", features: [], specs: [], quickSpecs: [{ icon: "bi-aspect-ratio", label: "Résolution", value: "8K Ultra HD" },{ icon: "bi-speedometer2", label: "Fréquence", value: "240Hz" },{ icon: "bi-display", label: "Technologie", value: "Neo QLED Mini LED" },{ icon: "bi-wifi", label: "SmartHub", value: "Tizen 8.0" }], reviewsList: [], ratingsBreakdown: [61, 22, 8, 2, 1], stock: "En stock — 3 unités restantes", stockLow: true },
+  { id: 3, name: "Barre de Son Dolby Atmos 5.1.2", category: "electronique", type: "Audio", price: 289000, oldPrice: null, brand: "Sony", rating: 4.7, reviews: 67, badge: null, isNew: true,
+    images: ["https://images.unsplash.com/photo-1545454675-3531b543be5d?w=800&auto=format&q=85","https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=800&auto=format&q=85"],
+    shortDesc: "550W RMS, HDMI eARC, 7 haut-parleurs, caisson de graves, 2 enceintes surround. Le cinéma à domicile redéfini.", fullDesc: "La Sony HT-A7000 offre une expérience sonore immersive sans précédent.", features: [], specs: [], quickSpecs: [{ icon: "bi-lightning", label: "Puissance", value: "550W RMS" },{ icon: "bi-soundwave", label: "Format", value: "5.1.2 canaux" },{ icon: "bi-hdmi", label: "Connectique", value: "HDMI eARC 2.1" },{ icon: "bi-wifi", label: "Streaming", value: "Wi-Fi, Bluetooth" }], reviewsList: [], ratingsBreakdown: [42, 18, 5, 1, 1], stock: "En stock — Livraison sous 24h", stockLow: false },
+  { id: 5, name: "Vidéoprojecteur Laser 4K UST", category: "electronique", type: "Projecteur", price: 875000, oldPrice: null, brand: "Epson", rating: 4.8, reviews: 38, badge: "new", isNew: true,
+    images: ["https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=800&auto=format&q=85"],
+    shortDesc: "Ultra Short Throw, 4K HDR10+, 120\" depuis 30cm, 3000 lumens, laser. Le vrai cinéma à la maison.", fullDesc: "Epson repousse les limites avec ce projecteur laser Ultra Short Throw.", features: [], specs: [], quickSpecs: [{ icon: "bi-display", label: "Résolution", value: "4K HDR10+" },{ icon: "bi-brightness-high", label: "Luminosité", value: "3 000 lumens" },{ icon: "bi-rulers", label: "Image max", value: '120"' },{ icon: "bi-lamp", label: "Source lumière", value: "Laser tri-couleur" }], reviewsList: [], ratingsBreakdown: [28, 7, 2, 1, 0], stock: "Disponible sur commande — 7 jours", stockLow: true },
+];
+
+// ══════════════════════════════════════════
+//  APP STATE
+// ══════════════════════════════════════════
+let qty = 1;
+let cartCount = 0;
+let currentProduct = null;
+let isWishlisted = false;
+
+// ══════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════
+function init() {
+  const params = new URLSearchParams(window.location.search);
+  const id = parseInt(params.get('id')) || 1;
+  const product = products.find(p => p.id === id) || products[0];
+  currentProduct = product;
+  renderProduct(product);
+  renderRelated(product);
+  setupScrollReveal();
+  animateViewCount();
+}
+
+// ══════════════════════════════════════════
+//  RENDER PRODUCT
+// ══════════════════════════════════════════
+function renderProduct(p) {
+  document.title = `DPHOUSE — ${p.name}`;
+
+  // Breadcrumb
+  document.getElementById('bcCat').textContent = p.type;
+  document.getElementById('bcCat').href = `dphouse-category.html?cat=${p.category}`;
+  document.getElementById('bcProd').textContent = p.name;
+
+  // Gallery
+  const mainImg = document.getElementById('mainImg');
+  mainImg.src = p.images[0];
+  mainImg.alt = p.name;
+
+  const thumbsContainer = document.getElementById('thumbnails');
+  thumbsContainer.innerHTML = p.images.map((img, i) => `
+    <div class="thumb ${i === 0 ? 'active' : ''}" onclick="changeImage(${i})" data-idx="${i}">
+      <img src="${img}" alt="${p.name} - vue ${i+1}">
+    </div>`).join('');
+
+  // Badge
+  const badge = document.getElementById('mainBadge');
+  if (p.badge === 'promo' && p.oldPrice) {
+    badge.textContent = '-' + Math.round((1 - p.price/p.oldPrice)*100) + '%';
+    badge.className = 'main-badge badge-promo';
+    badge.style.display = '';
+  } else if (p.badge === 'new' || p.isNew) {
+    badge.textContent = 'Nouveau';
+    badge.className = 'main-badge badge-new';
+    badge.style.display = '';
+  } else if (p.badge === 'limited') {
+    badge.textContent = 'Éd. Limitée';
+    badge.className = 'main-badge badge-limited';
+    badge.style.display = '';
+  } else {
+    badge.style.display = 'none';
+  }
+
+  // Info
+  document.getElementById('prodEyebrow').textContent = `${p.type} · ${p.brand}`;
+  document.getElementById('prodTitle').textContent = p.name;
+
+  // Stars
+  const stars = document.getElementById('prodStars');
+  stars.innerHTML = Array.from({length: 5}, (_, i) =>
+    `<i class="bi bi-star${i < Math.floor(p.rating) ? '-fill' : (p.rating%1>.0&&i===Math.floor(p.rating)?'-half':'')}">`
+  ).join('');
+  document.getElementById('prodScore').textContent = p.rating;
+  document.getElementById('prodReviews').textContent = `(${p.reviews} avis)`;
+
+  // Price
+  document.getElementById('prodPrice').textContent = formatPrice(p.price);
+  if (p.oldPrice) {
+    document.getElementById('prodOldPrice').textContent = formatPrice(p.oldPrice);
+    document.getElementById('prodOldPrice').style.display = '';
+    const save = Math.round((p.oldPrice - p.price) / 1000);
+    document.getElementById('prodSave').textContent = `Économisez ${save}k FCFA`;
+    document.getElementById('prodSave').style.display = '';
+  }
+  document.getElementById('prodMonthly').textContent = formatPrice(Math.round(p.price / 12));
+
+  // Stock
+  const dot = document.getElementById('stockDot');
+  dot.className = 'stock-dot' + (p.stockLow ? ' low' : '');
+  document.getElementById('stockLabel').textContent = p.stock;
+
+  // Short desc
+  document.getElementById('prodShortDesc').textContent = p.shortDesc;
+
+  // Quick Specs
+  const qsContainer = document.getElementById('quickSpecs');
+  qsContainer.innerHTML = (p.quickSpecs || []).map(s => `
+    <div class="spec-chip">
+      <i class="${s.icon}"></i>
+      <div><span class="spec-chip-label">${s.label}</span><span class="spec-chip-value">${s.value}</span></div>
+    </div>`).join('');
+
+  // Sticky bar
+  document.getElementById('stickyName').textContent = p.name;
+  document.getElementById('stickyPrice').textContent = formatPrice(p.price);
+
+  // Description tab
+  document.getElementById('descTitle').textContent = p.name + ' — Description Complète';
+  document.getElementById('descFull').innerHTML = (p.fullDesc || '').replace(/\n/g, '<br>');
+  document.getElementById('descImg').src = p.images[0];
+  document.getElementById('descImg').alt = p.name;
+
+  const featureGrid = document.getElementById('featureGrid');
+  featureGrid.innerHTML = (p.features || []).map(f => `
+    <div class="feature-item">
+      <i class="${f.icon} feature-icon"></i>
+      <div class="feature-title">${f.title}</div>
+      <div class="feature-sub">${f.sub}</div>
+    </div>`).join('');
+
+  // Specs table
+  buildSpecsTable(p.specs || []);
+
+  // Reviews
+  buildReviews(p);
+}
+
+// ══════════════════════════════════════════
+//  GALLERY
+// ══════════════════════════════════════════
+function changeImage(idx) {
+  const p = currentProduct;
+  if (!p || !p.images[idx]) return;
+  const mainImg = document.getElementById('mainImg');
+  mainImg.style.opacity = '0';
+  mainImg.style.transform = 'scale(0.97)';
+  setTimeout(() => {
+    mainImg.src = p.images[idx];
+    mainImg.style.opacity = '1';
+    mainImg.style.transform = '';
+    mainImg.style.transition = 'opacity .35s ease, transform .35s ease';
+  }, 200);
+  document.querySelectorAll('.thumb').forEach(t => t.classList.toggle('active', +t.dataset.idx === idx));
+}
+
+// ══════════════════════════════════════════
+//  SPECS TABLE
+// ══════════════════════════════════════════
+function buildSpecsTable(specs) {
+  const t = document.getElementById('specsTable');
+  if (!specs.length) { t.innerHTML = '<tr><td colspan="2" style="color:#555;padding:2rem;text-align:center;">Caractéristiques à venir.</td></tr>'; return; }
+  t.innerHTML = specs.map(group => `
+    <tr><th class="specs-group-header" colspan="2">${group.group}</th></tr>
+    ${group.rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}
+  `).join('');
+}
+
+// ══════════════════════════════════════════
+//  REVIEWS
+// ══════════════════════════════════════════
+function buildReviews(p) {
+  const totalReviews = p.reviews;
+  const avgScore = p.rating;
+  const breakdown = p.ratingsBreakdown || [0,0,0,0,0];
+  const totalBreak = breakdown.reduce((a,b) => a+b, 0);
+
+  // Summary
+  const summaryStars = Array.from({length:5},(_,i) => `<i class="bi bi-star${i<Math.floor(avgScore)?'-fill':(avgScore%1>.0&&i===Math.floor(avgScore)?'-half':'')}"></i>`).join('');
+  document.getElementById('reviewSummary').innerHTML = `
+    <div class="review-big-score">
+      <div class="big-num">${avgScore}</div>
+      <div class="big-stars">${summaryStars}</div>
+      <div class="big-count">${totalReviews} avis vérifiés</div>
+    </div>
+    <div class="review-bars">
+      ${[5,4,3,2,1].map((star,i) => {
+        const count = breakdown[4-i] || 0;
+        const pct = totalBreak > 0 ? Math.round((count / totalBreak) * 100) : 0;
+        return `<div class="bar-row">
+          <span class="bar-label">${star}★</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+          <span class="bar-num">${count}</span>
+        </div>`;
+      }).join('')}
+    </div>`;
+
+  // Review cards
+  const list = document.getElementById('reviewsList');
+  if (!p.reviewsList || !p.reviewsList.length) {
+    list.innerHTML = '<p style="color:#555;text-align:center;padding:2rem;">Aucun avis pour le moment.</p>';
+    return;
+  }
+  list.innerHTML = p.reviewsList.map(r => {
+    const starsHtml = Array.from({length:5},(_,i) => `<i class="bi bi-star${i<r.score?'-fill':''}"></i>`).join('');
+    const initials = r.name.split(' ').map(n => n[0]).join('').slice(0,2).toUpperCase();
+    return `<div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar">${initials}</div>
+        <div class="review-meta">
+          <div style="display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;">
+            <span class="review-name">${r.name}</span>
+            ${r.verified ? '<span class="review-verified"><i class="bi bi-check-circle-fill"></i> Achat vérifié</span>' : ''}
+          </div>
+          <div style="display:flex;align-items:center;gap:.6rem;margin-top:3px;">
+            <div class="review-stars">${starsHtml}</div>
+            <span class="review-date" style="font-size:.7rem;color:#444;">${r.date}</span>
+          </div>
+        </div>
+      </div>
+      <p class="review-text">${r.text}</p>
+      <div class="review-helpful">
+        Cet avis vous a-t-il été utile ?
+        <button class="helpful-btn" onclick="markHelpful(this)"><i class="bi bi-hand-thumbs-up me-1"></i>${r.helpful}</button>
+        <button class="helpful-btn" onclick="markUnhelpful(this)"><i class="bi bi-hand-thumbs-down"></i></button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function markHelpful(btn) { btn.innerHTML = '<i class="bi bi-hand-thumbs-up-fill me-1" style="color:var(--gold)"></i>' + (parseInt(btn.innerText.match(/\d+/)?.[0]||0)+1); }
+function markUnhelpful(btn) { btn.innerHTML = '<i class="bi bi-hand-thumbs-down-fill" style="color:var(--burgundy-bright)"></i>'; }
+
+// ══════════════════════════════════════════
+//  RELATED PRODUCTS
+// ══════════════════════════════════════════
+function renderRelated(currentProd) {
+  const related = products.filter(p => p.category === currentProd.category && p.id !== currentProd.id).slice(0, 4);
+  const grid = document.getElementById('relatedGrid');
+  grid.innerHTML = related.map((p, i) => {
+    const stars = Array.from({length:5},(_,j) => `<i class="bi bi-star${j<Math.floor(p.rating)?'-fill':''}"></i>`).join('');
+    const badgeClass = p.badge === 'promo' ? 'badge-promo' : p.badge === 'new' ? 'badge-new' : p.badge === 'limited' ? 'badge-limited' : '';
+    const badgeText = p.badge === 'promo' ? (p.oldPrice ? '-' + Math.round((1-p.price/p.oldPrice)*100) + '%' : 'Promo') : p.badge === 'new' ? 'Nouveau' : 'Éd. Limitée';
+    return `<div class="col-lg-3 col-md-6 reveal delay-${i+1}">
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          ${p.badge ? `<span class="prod-badge-sm ${badgeClass}">${badgeText}</span>` : ''}
+          <img src="${p.images[0]}" alt="${p.name}" class="prod-img" loading="lazy">
+          <div class="prod-overlay"></div>
+          <a href="dphouse-detail.html?id=${p.id}" class="prod-quick">Voir le produit</a>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat-sm">${p.type} · ${p.brand}</div>
+          <div class="prod-name-sm">${p.name}</div>
+          <div class="prod-rating-sm">${stars}<span>(${p.reviews})</span></div>
+          <div class="prod-price-sm">${formatPrice(p.price)}</div>
+          <a href="dphouse-detail.html?id=${p.id}" class="btn-see-detail"><i class="bi bi-eye"></i> Voir le détail</a>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════
+//  TABS
+// ══════════════════════════════════════════
+function showTab(name, btn) {
+  document.querySelectorAll('.dp-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.dp-tab-content').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+  // Animate bar fills in reviews
+  if (name === 'reviews') {
+    setTimeout(() => {
+      document.querySelectorAll('.bar-fill').forEach(b => { const w = b.style.width; b.style.width = '0'; setTimeout(() => b.style.width = w, 50); });
+    }, 100);
+  }
+}
+
+function scrollToReviews() {
+  document.querySelector('.tabs-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(() => { document.querySelector('[onclick*="reviews"]').click(); }, 600);
+}
+
+// ══════════════════════════════════════════
+//  QUANTITY
+// ══════════════════════════════════════════
+function changeQty(delta) {
+  qty = Math.max(1, Math.min(10, qty + delta));
+  document.getElementById('qtyNum').textContent = qty;
+}
+
+// ══════════════════════════════════════════
+//  CART ACTIONS
+// ══════════════════════════════════════════
+function handleAddToCart() {
+  cartCount++;
+  document.getElementById('cartCount').textContent = cartCount;
+  showToast(currentProduct.name, `${qty} article${qty>1?'s':''} ajouté${qty>1?'s':''} au panier`);
+}
+
+function handleBuyNow() {
+  cartCount++;
+  document.getElementById('cartCount').textContent = cartCount;
+  showToast('Commande en cours', 'Redirection vers le paiement sécurisé…');
+}
+
+// ══════════════════════════════════════════
+//  WISHLIST
+// ══════════════════════════════════════════
+function toggleWishlist() {
+  isWishlisted = !isWishlisted;
+  const btn = document.getElementById('mainWishlist');
+  btn.innerHTML = isWishlisted ? '<i class="bi bi-heart-fill"></i>' : '<i class="bi bi-heart"></i>';
+  btn.classList.toggle('active', isWishlisted);
+  showToast('Favoris', isWishlisted ? 'Ajouté à vos favoris' : 'Retiré des favoris');
+}
+
+// ══════════════════════════════════════════
+//  TOAST
+// ══════════════════════════════════════════
+let toastTimer;
+function showToast(title, sub) {
+  const toast = document.getElementById('dpToast');
+  document.getElementById('toastTitle').textContent = title;
+  document.getElementById('toastSub').textContent = sub;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// ══════════════════════════════════════════
+//  UTILITIES
+// ══════════════════════════════════════════
+function formatPrice(n) { return n.toLocaleString('fr-FR') + ' FCFA'; }
+
+function animateViewCount() {
+  const count = Math.floor(Math.random() * 15) + 8;
+  document.getElementById('viewCount').textContent = count;
+}
+
+function setupScrollReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => obs.observe(el));
+}
+
+// Sticky header + buy bar
+const mainProductSection = document.querySelector('.info-panel');
+window.addEventListener('scroll', () => {
+  document.getElementById('mainHeader').classList.toggle('scrolled', window.scrollY > 50);
+  if (mainProductSection) {
+    const rect = mainProductSection.getBoundingClientRect();
+    document.getElementById('stickyBar').classList.toggle('show', rect.bottom < 0);
+  }
+});
+
+// Init
+init();
+</script>
+</body>
+</html>

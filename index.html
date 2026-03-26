@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DPHOUSE — Maison d'Exception | Luxury Living</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --void: #050404;
+      --onyx: #0D0B0B;
+      --carbon: #141212;
+      --graphite: #1E1B1B;
+      --smoke: #2A2626;
+      --ash: #3D3838;
+      --burgundy-deep: #5C0F24;
+      --burgundy: #7A1A35;
+      --burgundy-bright: #9B2244;
+      --gold-muted: #9C7A3F;
+      --gold: #C6A15B;
+      --gold-light: #DDB96A;
+      --gold-pale: #F0D49A;
+      --cream: #F5EDD8;
+      --white-soft: #E8E4DC;
+      --glass: rgba(20, 18, 18, 0.82);
+      --glass-light: rgba(30, 27, 27, 0.6);
+      --gold-glow: 0 0 40px rgba(198, 161, 91, 0.25);
+      --gold-glow-sm: 0 0 16px rgba(198, 161, 91, 0.35);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--void);
+      color: var(--white-soft);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* CUSTOM CURSOR */
+    .cursor {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 99999;
+      transition: transform 0.15s ease;
+      mix-blend-mode: normal;
+    }
+    .cursor-ring {
+      width: 32px; height: 32px;
+      border: 1px solid rgba(198,161,91,0.5);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 99998;
+      transition: transform 0.45s var(--ease-out), width 0.3s, height 0.3s, border-color 0.3s;
+    }
+    .cursor-ring.hovering {
+      width: 56px; height: 56px;
+      border-color: var(--gold);
+      margin-top: -12px; margin-left: -12px;
+    }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--void); }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--burgundy), var(--gold)); border-radius: 10px; }
+
+    /* TYPOGRAPHY */
+    h1, h2, h3, h4, .serif { font-family: 'Cormorant Garamond', serif; }
+    .gold { color: var(--gold); }
+    .gold-light { color: var(--gold-light); }
+    .cream { color: var(--cream); }
+
+    /* NOISE TEXTURE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9990;
+      opacity: 0.4;
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      background: var(--void);
+      border-bottom: 1px solid rgba(198,161,91,0.15);
+      padding: 0.55rem 0;
+      font-size: 0.72rem;
+      letter-spacing: 0.02em;
+      color: #888;
+    }
+    .top-bar a { color: #888; text-decoration: none; transition: color 0.2s; }
+    .top-bar a:hover { color: var(--gold); }
+    .top-bar i { color: var(--gold); font-size: 0.75rem; margin-right: 5px; }
+    .free-delivery {
+      background: linear-gradient(90deg, var(--burgundy-deep), var(--burgundy));
+      color: var(--gold-pale) !important;
+      padding: 2px 14px;
+      border-radius: 30px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+    .social-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px; height: 26px;
+      border: 1px solid rgba(198,161,91,0.2);
+      border-radius: 50%;
+      color: #666;
+      transition: all 0.3s var(--ease-out);
+      font-size: 0.7rem;
+    }
+    .social-dot:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(198,161,91,0.08);
+      transform: translateY(-2px);
+    }
+
+    /* GLASS HEADER */
+    .main-header {
+      position: sticky;
+      top: 0;
+      z-index: 1050;
+      background: var(--glass);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-bottom: 1px solid rgba(198,161,91,0.12);
+      transition: all 0.4s ease;
+      padding: 0.8rem 0;
+    }
+    .main-header.scrolled {
+      padding: 0.5rem 0;
+      background: rgba(5, 4, 4, 0.96);
+      border-bottom-color: rgba(198,161,91,0.25);
+    }
+
+    /* LOGO */
+    .logo-wrap { text-decoration: none; display: inline-block; }
+    .logo-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      background: linear-gradient(135deg, #fff 30%, var(--gold) 70%, var(--gold-light) 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      line-height: 1;
+    }
+    .logo-sub {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.35em;
+      color: var(--gold-muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+      display: block;
+    }
+
+    /* SEARCH */
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      background: var(--carbon);
+      border-radius: 100px;
+      border: 1px solid var(--smoke);
+      overflow: hidden;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .search-wrap:focus-within {
+      border-color: rgba(198,161,91,0.5);
+      box-shadow: 0 0 0 3px rgba(198,161,91,0.08);
+    }
+    .search-cat-btn {
+      background: none;
+      border: none;
+      color: #666;
+      font-size: 0.75rem;
+      padding: 0.6rem 1rem;
+      white-space: nowrap;
+      border-right: 1px solid var(--smoke);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .search-input {
+      background: transparent;
+      border: none;
+      color: var(--white-soft);
+      padding: 0.65rem 1rem;
+      font-size: 0.85rem;
+      flex: 1;
+      outline: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .search-input::placeholder { color: #555; }
+    .search-submit {
+      background: var(--burgundy);
+      border: none;
+      color: var(--gold-pale);
+      padding: 0.65rem 1.3rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: background 0.2s;
+    }
+    .search-submit:hover { background: var(--burgundy-bright); }
+
+    /* HEADER ACTIONS */
+    .header-action {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #aaa;
+      text-decoration: none;
+      font-size: 0.65rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      gap: 3px;
+      transition: color 0.2s;
+    }
+    .header-action i { font-size: 1.15rem; color: var(--gold); }
+    .header-action:hover { color: var(--gold); }
+    .cart-badge {
+      position: absolute;
+      top: -4px; right: -6px;
+      background: var(--burgundy-bright);
+      color: white;
+      font-size: 0.6rem;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+    }
+
+    /* NAV */
+    .main-nav {
+      background: var(--onyx);
+      border-bottom: 1px solid rgba(198,161,91,0.1);
+    }
+    .main-nav .nav-link {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #888;
+      padding: 0.9rem 1.1rem;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .main-nav .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%; right: 50%;
+      height: 1.5px;
+      background: var(--gold);
+      transition: all 0.3s var(--ease-out);
+    }
+    .main-nav .nav-link:hover { color: var(--gold); }
+    .main-nav .nav-link:hover::after { left: 1.1rem; right: 1.1rem; }
+    .main-nav .nav-link.active { color: var(--gold-light); }
+    .main-nav .nav-link.active::after { left: 1.1rem; right: 1.1rem; }
+    .nav-gem {
+      background: linear-gradient(90deg, var(--burgundy-deep), var(--burgundy));
+      color: var(--gold-pale) !important;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+    }
+    .nav-gem::after { display: none !important; }
+
+    /* ─── HERO ─── */
+    .hero-section {
+      padding: 2rem 0 3rem;
+      position: relative;
+    }
+    .hero-track {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(198,161,91,0.18);
+    }
+    .swiper-hero { border-radius: 28px; }
+    .hero-slide {
+      min-height: 540px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .slide-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 8s ease;
+    }
+    .swiper-slide-active .slide-bg { transform: scale(1.06); }
+    .slide-overlay {
+      position: absolute;
+      inset: 0;
+    }
+    .slide-content {
+      position: relative;
+      z-index: 2;
+      padding: 3rem 3.5rem;
+      max-width: 620px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(92,15,36,0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(198,161,91,0.3);
+      padding: 0.3rem 1.1rem;
+      border-radius: 40px;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-pale);
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 5px; height: 5px;
+      background: var(--gold);
+      border-radius: 50%;
+      box-shadow: 0 0 6px var(--gold);
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: #fff;
+      margin-bottom: 1.2rem;
+    }
+    .hero-title em {
+      font-style: italic;
+      background: linear-gradient(120deg, var(--gold-light), var(--gold-pale));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .hero-desc {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.75;
+      max-width: 440px;
+      margin-bottom: 2.2rem;
+    }
+    .hero-cta-group { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+    .btn-primary-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--gold-muted) 0%, var(--gold) 50%, var(--gold-light) 100%);
+      background-size: 200% 200%;
+      background-position: 0% 50%;
+      color: #0a0804;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border-radius: 100px;
+      border: none;
+      text-decoration: none;
+      transition: all 0.4s var(--ease-out);
+    }
+    .btn-primary-gold:hover {
+      background-position: 100% 50%;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(198,161,91,0.35);
+      color: #0a0804;
+    }
+    .btn-ghost-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 1px solid rgba(198,161,91,0.45);
+      color: var(--gold-light);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.85rem 1.8rem;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(8px);
+    }
+    .btn-ghost-gold:hover {
+      background: rgba(198,161,91,0.1);
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .hero-visual {
+      position: absolute;
+      right: 3rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+    }
+    .hero-icon-giant {
+      font-size: 11rem;
+      color: rgba(198,161,91,0.12);
+      filter: drop-shadow(0 0 60px rgba(198,161,91,0.2));
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    .hero-stat-bar {
+      position: absolute;
+      bottom: 2rem;
+      right: 3rem;
+      z-index: 3;
+      display: flex;
+      gap: 1.5rem;
+    }
+    .hero-stat {
+      background: rgba(13,11,11,0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(198,161,91,0.2);
+      border-radius: 16px;
+      padding: 0.8rem 1.4rem;
+      text-align: center;
+    }
+    .hero-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .hero-stat-label { font-size: 0.65rem; color: #666; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; }
+    .swiper-hero .swiper-button-prev,
+    .swiper-hero .swiper-button-next {
+      width: 44px; height: 44px;
+      background: rgba(13,11,11,0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(198,161,91,0.3);
+      border-radius: 50%;
+      color: var(--gold);
+      transition: all 0.3s;
+    }
+    .swiper-hero .swiper-button-prev::after,
+    .swiper-hero .swiper-button-next::after { font-size: 0.85rem; font-weight: 700; }
+    .swiper-hero .swiper-button-prev:hover,
+    .swiper-hero .swiper-button-next:hover {
+      background: var(--burgundy);
+      border-color: var(--gold);
+    }
+    .swiper-hero .swiper-pagination-bullet { background: rgba(198,161,91,0.3); opacity: 1; }
+    .swiper-hero .swiper-pagination-bullet-active { background: var(--gold); }
+
+    /* SECTION WRAPPERS */
+    section { padding: 4.5rem 0; }
+    .section-eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: #fff;
+    }
+    .section-title em { font-style: italic; color: var(--gold-light); }
+    .section-rule {
+      width: 50px; height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 1rem 0;
+    }
+    .section-rule.centered { margin: 0.8rem auto 1rem; }
+    .section-sub { color: #666; font-size: 0.9rem; line-height: 1.7; }
+
+    /* ─── CATEGORIES ─── */
+    .categories-section { background: var(--onyx); }
+    .cat-card {
+      background: var(--carbon);
+      border: 1px solid var(--smoke);
+      border-radius: 22px;
+      padding: 2rem 1.2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.4s var(--ease-out);
+      position: relative;
+      overflow: hidden;
+    }
+    .cat-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(198,161,91,0.06) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .cat-card:hover::before { opacity: 1; }
+    .cat-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(198,161,91,0.4);
+      box-shadow: 0 24px 48px -12px rgba(0,0,0,0.5), 0 0 0 1px rgba(198,161,91,0.1);
+    }
+    .cat-icon-wrap {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, rgba(92,15,36,0.4), rgba(122,26,53,0.2));
+      border: 1px solid rgba(198,161,91,0.2);
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      color: var(--gold);
+      margin: 0 auto 1.1rem;
+      transition: all 0.4s var(--ease-out);
+    }
+    .cat-card:hover .cat-icon-wrap {
+      background: linear-gradient(135deg, var(--burgundy-deep), var(--burgundy));
+      border-color: var(--gold);
+      transform: scale(1.1) rotate(-5deg);
+    }
+    .cat-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--white-soft);
+      margin-bottom: 3px;
+    }
+    .cat-count { font-size: 0.7rem; color: #555; letter-spacing: 0.08em; }
+
+    /* ─── PRODUCT CARDS ─── */
+    .prod-card {
+      background: var(--carbon);
+      border: 1px solid var(--smoke);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: all 0.45s var(--ease-out);
+      position: relative;
+    }
+    .prod-card:hover {
+      transform: translateY(-12px);
+      border-color: rgba(198,161,91,0.35);
+      box-shadow: 0 32px 60px -16px rgba(0,0,0,0.6), 0 0 0 1px rgba(198,161,91,0.08), var(--gold-glow);
+    }
+    .prod-img-wrap {
+      position: relative;
+      overflow: hidden;
+      height: 220px;
+      background: var(--graphite);
+    }
+    .prod-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--ease-out);
+    }
+    .prod-card:hover .prod-img { transform: scale(1.08); }
+    .prod-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 30px;
+      z-index: 2;
+    }
+    .badge-new { background: var(--burgundy); color: var(--gold-pale); }
+    .badge-promo { background: var(--gold); color: #0a0804; }
+    .badge-limited { background: rgba(13,11,11,0.9); border: 1px solid var(--gold); color: var(--gold); }
+    .prod-wishlist {
+      position: absolute;
+      top: 12px; right: 12px;
+      width: 34px; height: 34px;
+      background: rgba(13,11,11,0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--smoke);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #555;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      z-index: 2;
+      opacity: 0;
+    }
+    .prod-card:hover .prod-wishlist { opacity: 1; }
+    .prod-wishlist:hover { border-color: var(--burgundy-bright); color: var(--burgundy-bright); }
+    .prod-body { padding: 1.3rem; flex: 1; display: flex; flex-direction: column; }
+    .prod-category { font-size: 0.67rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-muted); margin-bottom: 0.4rem; }
+    .prod-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--white-soft);
+      line-height: 1.3;
+      margin-bottom: 0.8rem;
+      flex: 1;
+    }
+    .prod-price-row { display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.9rem; }
+    .prod-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--gold);
+    }
+    .prod-old-price { font-size: 0.8rem; color: #444; text-decoration: line-through; }
+    .btn-add-cart {
+      width: 100%;
+      background: transparent;
+      border: 1px solid rgba(198,161,91,0.3);
+      border-radius: 100px;
+      padding: 0.65rem;
+      color: var(--gold-light);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-out);
+    }
+    .btn-add-cart:hover {
+      background: var(--gold);
+      color: #0a0804;
+      border-color: var(--gold);
+      transform: scale(1.02);
+    }
+
+    /* ─── EXPERIENCE STRIP ─── */
+    .exp-section { background: var(--carbon); border-top: 1px solid var(--smoke); border-bottom: 1px solid var(--smoke); }
+    .exp-item {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 1.8rem;
+      border-radius: 20px;
+      transition: all 0.3s;
+    }
+    .exp-item:hover { background: var(--graphite); }
+    .exp-icon-wrap {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, rgba(92,15,36,0.5), rgba(122,26,53,0.3));
+      border: 1px solid rgba(198,161,91,0.25);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .exp-title { font-size: 0.9rem; font-weight: 600; color: var(--white-soft); margin-bottom: 2px; }
+    .exp-sub { font-size: 0.75rem; color: #555; }
+
+    /* ─── IMMERSIVE BANNER ─── */
+    .immersive {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      padding: 0;
+    }
+    .immersive-bg {
+      position: absolute;
+      inset: 0;
+      background: 
+        linear-gradient(135deg, rgba(5,4,4,0.92) 0%, rgba(92,15,36,0.6) 50%, rgba(5,4,4,0.88) 100%),
+        url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1600&auto=format') center/cover;
+    }
+    .immersive-inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 6rem 2rem;
+    }
+    .immersive-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(180deg, transparent, var(--gold), transparent);
+      margin: 0 auto 2.5rem;
+    }
+    .immersive-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+    .immersive-title strong {
+      font-weight: 700;
+      background: linear-gradient(120deg, var(--gold), var(--gold-pale));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .immersive-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.5);
+      margin: 1.5rem auto;
+      max-width: 500px;
+    }
+
+    /* ─── COUNTDOWN BANNER ─── */
+    .promo-banner {
+      background: linear-gradient(135deg, #0a0506 0%, #1a0810 40%, #0a0506 100%);
+      border: 1px solid rgba(198,161,91,0.2);
+      border-radius: 24px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .promo-banner::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 5px;
+      background: linear-gradient(180deg, var(--burgundy), var(--gold));
+    }
+    .promo-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(90deg, var(--burgundy-deep), var(--burgundy));
+      color: var(--gold-pale);
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 30px;
+      margin-bottom: 1rem;
+    }
+    .promo-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+    .promo-code {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--graphite);
+      border: 1px dashed rgba(198,161,91,0.4);
+      border-radius: 10px;
+      padding: 6px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      margin-top: 0.8rem;
+    }
+    .countdown-wrap { display: flex; gap: 0.8rem; }
+    .count-block {
+      background: var(--graphite);
+      border: 1px solid var(--smoke);
+      border-radius: 14px;
+      padding: 0.8rem 1.2rem;
+      text-align: center;
+      min-width: 72px;
+    }
+    .count-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+      display: block;
+    }
+    .count-label { font-size: 0.6rem; color: #555; letter-spacing: 0.12em; text-transform: uppercase; }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials-section { background: var(--onyx); }
+    .testi-card {
+      background: var(--carbon);
+      border: 1px solid var(--smoke);
+      border-radius: 24px;
+      padding: 2rem;
+      height: 100%;
+      transition: all 0.3s;
+      position: relative;
+    }
+    .testi-card::before {
+      content: '"';
+      position: absolute;
+      top: 1rem; right: 1.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      font-weight: 700;
+      color: rgba(198,161,91,0.08);
+      line-height: 1;
+    }
+    .testi-card:hover { border-color: rgba(198,161,91,0.3); transform: translateY(-4px); }
+    .testi-stars { display: flex; gap: 3px; margin-bottom: 1rem; }
+    .testi-stars i { color: var(--gold); font-size: 0.85rem; }
+    .testi-text { font-size: 0.9rem; color: #aaa; line-height: 1.75; margin-bottom: 1.5rem; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+    .testi-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--burgundy), var(--graphite));
+      border: 1px solid rgba(198,161,91,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--gold);
+    }
+    .testi-name { font-weight: 600; font-size: 0.85rem; color: var(--white-soft); }
+    .testi-location { font-size: 0.7rem; color: #555; }
+
+    /* ─── BLOG ─── */
+    .blog-card {
+      background: var(--carbon);
+      border: 1px solid var(--smoke);
+      border-radius: 24px;
+      overflow: hidden;
+      transition: all 0.4s var(--ease-out);
+      height: 100%;
+    }
+    .blog-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(198,161,91,0.3);
+    }
+    .blog-img-wrap {
+      overflow: hidden;
+      height: 200px;
+    }
+    .blog-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--ease-out);
+    }
+    .blog-card:hover .blog-img { transform: scale(1.08); }
+    .blog-body { padding: 1.5rem; }
+    .blog-cat { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+    .blog-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--white-soft);
+      line-height: 1.35;
+      margin-bottom: 0.6rem;
+    }
+    .blog-excerpt { font-size: 0.8rem; color: #666; line-height: 1.65; margin-bottom: 1.2rem; }
+    .blog-link {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s, gap 0.3s;
+    }
+    .blog-link:hover { color: var(--gold); gap: 10px; }
+
+    /* ─── NEWSLETTER ─── */
+    .newsletter-section {
+      background: var(--carbon);
+      border-top: 1px solid var(--smoke);
+      border-bottom: 1px solid var(--smoke);
+    }
+    .newsletter-form {
+      display: flex;
+      gap: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--graphite);
+      border: 1px solid var(--smoke);
+      border-radius: 100px;
+      overflow: hidden;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .newsletter-form:focus-within {
+      border-color: rgba(198,161,91,0.5);
+      box-shadow: 0 0 0 3px rgba(198,161,91,0.08);
+    }
+    .newsletter-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--white-soft);
+      padding: 1rem 1.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+    }
+    .newsletter-input::placeholder { color: #555; }
+    .newsletter-btn {
+      background: var(--burgundy);
+      border: none;
+      color: var(--gold-pale);
+      padding: 0.9rem 1.8rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .newsletter-btn:hover { background: var(--burgundy-bright); }
+    .newsletter-perks { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
+    .newsletter-perk { font-size: 0.72rem; color: #666; display: flex; align-items: center; gap: 5px; }
+    .newsletter-perk i { color: var(--gold-muted); font-size: 0.75rem; }
+
+    /* ─── FOOTER ─── */
+    .site-footer {
+      background: var(--void);
+      border-top: 1px solid rgba(198,161,91,0.2);
+      padding: 5rem 0 0;
+    }
+    .footer-brand-text { font-size: 0.85rem; color: #555; line-height: 1.75; margin: 1rem 0 1.5rem; max-width: 280px; }
+    .footer-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 1.2rem;
+    }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 0.6rem; }
+    .footer-links a { font-size: 0.82rem; color: #555; text-decoration: none; transition: color 0.2s, padding-left 0.2s; display: inline-block; }
+    .footer-links a:hover { color: var(--gold); padding-left: 4px; }
+    .footer-bottom {
+      margin-top: 4rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--smoke);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .footer-legal { font-size: 0.72rem; color: #444; }
+    .footer-legal a { color: #555; text-decoration: none; transition: color 0.2s; }
+    .footer-legal a:hover { color: var(--gold); }
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--gold-muted);
+    }
+
+    /* ─── SCROLL ANIMATIONS ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out); }
+    .reveal-left.in { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out); }
+    .reveal-right.in { opacity: 1; transform: translateX(0); }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+
+    /* BACK TO TOP */
+    .back-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 44px; height: 44px;
+      background: var(--carbon);
+      border: 1px solid rgba(198,161,91,0.3);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      cursor: pointer;
+      z-index: 500;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s var(--ease-out);
+      text-decoration: none;
+    }
+    .back-top.show { opacity: 1; transform: translateY(0); }
+    .back-top:hover { background: var(--burgundy); border-color: var(--gold); color: var(--gold-pale); }
+
+    /* DIVIDER */
+    .gold-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(198,161,91,0.3), transparent);
+      margin: 0.5rem 0;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 992px) {
+      .hero-visual { display: none; }
+      .hero-stat-bar { position: relative; bottom: auto; right: auto; margin-top: 2rem; justify-content: flex-start; }
+      .slide-content { padding: 2.5rem 2rem; }
+      .hero-slide { min-height: 480px; }
+    }
+    @media (max-width: 768px) {
+      .top-bar .d-flex { gap: 1rem; }
+      .hero-title { font-size: 2.2rem; }
+      .hero-slide { min-height: 400px; }
+      .slide-content { padding: 2rem 1.5rem; }
+      body { cursor: auto; }
+      .cursor, .cursor-ring { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- CURSORS -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- ═══════════════════════════════════════ TOP BAR ═══ -->
+<div class="top-bar">
+  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div class="d-flex gap-3 flex-wrap align-items-center">
+      <a href="tel:+22966789394"><i class="bi bi-telephone-fill"></i>+229 66 78 93 94</a>
+      <a href="mailto:prestige@dphouse.bj"><i class="bi bi-envelope-fill"></i>prestige@dphouse.bj</a>
+      <span><i class="bi bi-geo-alt-fill"></i>Cotonou, Zogbadje — Bénin</span>
+      <span class="free-delivery"><i class="bi bi-truck me-1"></i>Livraison offerte dès 250 000 FCFA</span>
+    </div>
+    <div class="d-flex gap-1">
+      <a href="#" class="social-dot"><i class="bi bi-facebook"></i></a>
+      <a href="#" class="social-dot"><i class="bi bi-instagram"></i></a>
+      <a href="#" class="social-dot"><i class="bi bi-whatsapp"></i></a>
+      <a href="#" class="social-dot"><i class="bi bi-youtube"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ HEADER ═══ -->
+<header class="main-header" id="mainHeader">
+  <div class="container">
+    <div class="row align-items-center gy-3">
+      <div class="col-lg-2 col-md-3 col-6">
+        <a href="#" class="logo-wrap">
+          <div class="logo-main">DPHOUSE</div>
+          <span class="logo-sub">Maison d'Exception</span>
+        </a>
+      </div>
+      <div class="col-lg-7 col-md-6 d-none d-md-block">
+        <div class="search-wrap">
+          <button class="search-cat-btn text-white-50" type="button" data-bs-toggle="dropdown">
+            Toutes <i class="bi bi-chevron-down ms-1" style="font-size:0.6rem;"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-dark">
+            <li><a class="dropdown-item" href="#">Cuisine d'Art</a></li>
+            <li><a class="dropdown-item" href="#">Fours & Pâtisserie</a></li>
+            <li><a class="dropdown-item" href="#">TV & Home Cinéma</a></li>
+            <li><a class="dropdown-item" href="#">Salon Prestige</a></li>
+            <li><a class="dropdown-item" href="#">Électroménager Premium</a></li>
+            <li><a class="dropdown-item" href="#">Smart Home</a></li>
+          </ul>
+          <input type="text" class="search-input" placeholder="Recherchez votre chef-d'œuvre…">
+          <button class="search-submit"><i class="bi bi-search me-1"></i>Explorer</button>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-3 col-6 d-flex justify-content-end align-items-center gap-4">
+        <a href="#" class="header-action">
+          <i class="bi bi-heart"></i>
+          <span>Favoris</span>
+        </a>
+        <a href="#" class="header-action">
+          <i class="bi bi-person-circle"></i>
+          <span>Compte</span>
+        </a>
+        <a href="#" class="header-action position-relative">
+          <i class="bi bi-bag"></i>
+          <span class="cart-badge">4</span>
+          <span>Panier</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════ NAV ═══ -->
+<nav class="main-nav d-none d-lg-block">
+  <div class="container">
+    <ul class="list-unstyled d-flex justify-content-center mb-0 flex-wrap">
+      <li><a href="#" class="nav-link active">Accueil</a></li>
+      <li><a href="#" class="nav-link">Cuisine d'Exception</a></li>
+      <li><a href="#" class="nav-link">Électroménager</a></li>
+      <li><a href="#" class="nav-link">TV & Audio</a></li>
+      <li><a href="#" class="nav-link">Salon & Design</a></li>
+      <li><a href="#" class="nav-link">Smart Home</a></li>
+      <li class="d-flex align-items-center px-2"><a href="#" class="nav-link nav-gem"><i class="bi bi-gem me-1"></i>Édition Limitée</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════ HERO ═══ -->
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-track">
+      <div class="swiper swiper-hero">
+        <div class="swiper-wrapper">
+
+          <!-- SLIDE 1 — Cuisine -->
+          <div class="swiper-slide hero-slide">
+            <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1600&auto=format');"></div>
+            <div class="slide-overlay" style="background: linear-gradient(110deg, rgba(5,4,4,0.95) 45%, rgba(92,15,36,0.4) 75%, rgba(5,4,4,0.6) 100%);"></div>
+            <div class="slide-content">
+              <div class="hero-eyebrow">Collection Noir & Or — 2026</div>
+              <h1 class="hero-title">L'Art Culinaire<br><em>Réinventé</em></h1>
+              <p class="hero-desc">Ustensiles forgés à la main, couteaux damas VG-10, robots pâtissiers professionnels. L'excellence gastronomique à portée de main.</p>
+              <div class="hero-cta-group">
+                <a href="#" class="btn-primary-gold">Découvrir <i class="bi bi-arrow-right"></i></a>
+                <a href="#" class="btn-ghost-gold">Catalogue PDF</a>
+              </div>
+            </div>
+            <div class="hero-visual d-none d-lg-block">
+              <i class="bi bi-egg-fried hero-icon-giant"></i>
+            </div>
+            <div class="hero-stat-bar d-none d-lg-flex">
+              <div class="hero-stat"><div class="hero-stat-num">97+</div><div class="hero-stat-label">Ustensiles</div></div>
+              <div class="hero-stat"><div class="hero-stat-num">5★</div><div class="hero-stat-label">Note client</div></div>
+            </div>
+          </div>
+
+          <!-- SLIDE 2 — TV -->
+          <div class="swiper-slide hero-slide">
+            <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1593784991095-a205069470b6?w=1600&auto=format');"></div>
+            <div class="slide-overlay" style="background: linear-gradient(110deg, rgba(5,4,4,0.96) 45%, rgba(10,30,50,0.5) 100%);"></div>
+            <div class="slide-content">
+              <div class="hero-eyebrow">Home Cinéma — OLED Premium</div>
+              <h1 class="hero-title">TV 77" OLED<br><em>Expérience Totale</em></h1>
+              <p class="hero-desc">Processeur IA α9 Gen7, Dolby Atmos, bordure infinie 1mm. Installation à domicile offerte. Vivez le cinéma chez vous.</p>
+              <div class="hero-cta-group">
+                <a href="#" class="btn-primary-gold">Précommander <i class="bi bi-arrow-right"></i></a>
+                <a href="#" class="btn-ghost-gold">En savoir plus</a>
+              </div>
+            </div>
+            <div class="hero-visual d-none d-lg-block">
+              <i class="bi bi-tv hero-icon-giant"></i>
+            </div>
+            <div class="hero-stat-bar d-none d-lg-flex">
+              <div class="hero-stat"><div class="hero-stat-num">8K</div><div class="hero-stat-label">Résolution</div></div>
+              <div class="hero-stat"><div class="hero-stat-num">24h</div><div class="hero-stat-label">Livraison</div></div>
+            </div>
+          </div>
+
+          <!-- SLIDE 3 — Électroménager -->
+          <div class="swiper-slide hero-slide">
+            <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&auto=format');"></div>
+            <div class="slide-overlay" style="background: linear-gradient(110deg, rgba(5,4,4,0.96) 45%, rgba(92,15,36,0.35) 100%);"></div>
+            <div class="slide-content">
+              <div class="hero-eyebrow">Haute Performance — A+++</div>
+              <h1 class="hero-title">Électroménager<br><em>Silencieux & Connecté</em></h1>
+              <p class="hero-desc">Réfrigérateur américain, lave-linge inverter, lave-vaisselle silencieux. Technologie allemande, design scandinave.</p>
+              <div class="hero-cta-group">
+                <a href="#" class="btn-primary-gold">Explorer <i class="bi bi-arrow-right"></i></a>
+                <a href="#" class="btn-ghost-gold">Nos offres</a>
+              </div>
+            </div>
+            <div class="hero-visual d-none d-lg-block">
+              <i class="bi bi-house-fill hero-icon-giant"></i>
+            </div>
+            <div class="hero-stat-bar d-none d-lg-flex">
+              <div class="hero-stat"><div class="hero-stat-num">A+++</div><div class="hero-stat-label">Efficacité</div></div>
+              <div class="hero-stat"><div class="hero-stat-num">5 ans</div><div class="hero-stat-label">Garantie</div></div>
+            </div>
+          </div>
+
+        </div>
+        <div class="swiper-pagination" style="bottom:1.5rem;"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ EXPERIENCE ═══ -->
+<section class="exp-section py-0">
+  <div class="container">
+    <div class="row g-0">
+      <div class="col-md-3 reveal delay-1">
+        <div class="exp-item">
+          <div class="exp-icon-wrap"><i class="bi bi-truck"></i></div>
+          <div><div class="exp-title">Livraison Express</div><div class="exp-sub">Gratuite >250k — 24h Cotonou</div></div>
+        </div>
+      </div>
+      <div class="col-md-3 reveal delay-2">
+        <div class="exp-item">
+          <div class="exp-icon-wrap"><i class="bi bi-shield-check"></i></div>
+          <div><div class="exp-title">Garantie 5 ans</div><div class="exp-sub">Sur tout l'électroménager premium</div></div>
+        </div>
+      </div>
+      <div class="col-md-3 reveal delay-3">
+        <div class="exp-item">
+          <div class="exp-icon-wrap"><i class="bi bi-credit-card-2-front"></i></div>
+          <div><div class="exp-title">Paiement Sécurisé</div><div class="exp-sub">Visa, Mastercard, Mobile Money</div></div>
+        </div>
+      </div>
+      <div class="col-md-3 reveal delay-4">
+        <div class="exp-item">
+          <div class="exp-icon-wrap"><i class="bi bi-headset"></i></div>
+          <div><div class="exp-title">Conciergerie 7j/7</div><div class="exp-sub">Support expert dédié</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ CATEGORIES ═══ -->
+<section class="categories-section">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="section-eyebrow">Explorez</div>
+      <h2 class="section-title">Univers <em>d'Exception</em></h2>
+      <div class="section-rule centered"></div>
+      <p class="section-sub">Les plus grandes maisons pour votre intérieur</p>
+    </div>
+    <div class="row g-3">
+      <div class="col-lg-2 col-md-4 col-6 reveal delay-1"><div class="cat-card"><div class="cat-icon-wrap"><i class="bi bi-egg-fried"></i></div><div class="cat-name">Art Culinaire</div><div class="cat-count">97 pièces</div></div></div>
+      <div class="col-lg-2 col-md-4 col-6 reveal delay-2"><div class="cat-card"><div class="cat-icon-wrap"><i class="bi bi-fire"></i></div><div class="cat-name">Fours Pro</div><div class="cat-count">44 modèles</div></div></div>
+      <div class="col-lg-2 col-md-4 col-6 reveal delay-3"><div class="cat-card"><div class="cat-icon-wrap"><i class="bi bi-tv-fill"></i></div><div class="cat-name">TV & Audio</div><div class="cat-count">68 références</div></div></div>
+      <div class="col-lg-2 col-md-4 col-6 reveal delay-4"><div class="cat-card"><div class="cat-icon-wrap"><i class="bi bi-lamp-fill"></i></div><div class="cat-name">Salon Prestige</div><div class="cat-count">82 articles</div></div></div>
+      <div class="col-lg-2 col-md-4 col-6 reveal delay-5"><div class="cat-card"><div class="cat-icon-wrap"><i class="bi bi-snow2"></i></div><div class="cat-name">Froid Premium</div><div class="cat-count">33 modèles</div></div></div>
+      <div class="col-lg-2 col-md-4 col-6 reveal delay-5"><div class="cat-card"><div class="cat-icon-wrap"><i class="bi bi-wifi"></i></div><div class="cat-name">Smart Home</div><div class="cat-count">52 produits</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ FEATURED PRODUCTS ═══ -->
+<section style="background: var(--void);">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-5 flex-wrap gap-3 reveal">
+      <div>
+        <div class="section-eyebrow">Sélection curatée</div>
+        <h2 class="section-title">Prestige <em>Collection</em></h2>
+        <div class="section-rule"></div>
+      </div>
+      <a href="#" class="btn-ghost-gold">Voir tout <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-4">
+
+      <div class="col-lg-3 col-md-6 reveal delay-1">
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <span class="prod-badge badge-limited">Édition Limitée</span>
+            <button class="prod-wishlist"><i class="bi bi-heart"></i></button>
+            <img src="https://images.unsplash.com/photo-1593617998165-440faf3e3cdd?w=500&auto=format&q=80" alt="Set Couteaux Damas" class="prod-img">
+          </div>
+          <div class="prod-body">
+            <div class="prod-category">Coutellerie d'Art</div>
+            <div class="prod-name">Set Damas VG-10 — 7 pièces</div>
+            <div class="prod-price-row">
+              <span class="prod-price">92 500 FCFA</span>
+              <span class="prod-old-price">145 000</span>
+            </div>
+            <button class="btn-add-cart"><i class="bi bi-bag-plus"></i> Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 reveal delay-2">
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <span class="prod-badge badge-new">Nouveau</span>
+            <button class="prod-wishlist"><i class="bi bi-heart"></i></button>
+            <img src="https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?w=500&auto=format&q=80" alt="Poêle Titane" class="prod-img">
+          </div>
+          <div class="prod-body">
+            <div class="prod-category">Batterie de Cuisine</div>
+            <div class="prod-name">Poêle Royale Titane Céramique 28cm</div>
+            <div class="prod-price-row">
+              <span class="prod-price">54 900 FCFA</span>
+            </div>
+            <button class="btn-add-cart"><i class="bi bi-bag-plus"></i> Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 reveal delay-3">
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <span class="prod-badge badge-promo">−30%</span>
+            <button class="prod-wishlist"><i class="bi bi-heart"></i></button>
+            <img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=500&auto=format&q=80" alt="Robot Pâtissier" class="prod-img">
+          </div>
+          <div class="prod-body">
+            <div class="prod-category">Robot Pâtissier</div>
+            <div class="prod-name">Kitchen Master Pro 5.5L — Titane</div>
+            <div class="prod-price-row">
+              <span class="prod-price">278 000 FCFA</span>
+              <span class="prod-old-price">397 000</span>
+            </div>
+            <button class="btn-add-cart"><i class="bi bi-bag-plus"></i> Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 reveal delay-4">
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <button class="prod-wishlist"><i class="bi bi-heart"></i></button>
+            <img src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=500&auto=format&q=80" alt="Cocotte" class="prod-img">
+          </div>
+          <div class="prod-body">
+            <div class="prod-category">Cocotte en Fonte</div>
+            <div class="prod-name">Cocotte 24cm Grenat — Fonte Émaillée</div>
+            <div class="prod-price-row">
+              <span class="prod-price">87 500 FCFA</span>
+            </div>
+            <button class="btn-add-cart"><i class="bi bi-bag-plus"></i> Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 reveal delay-1">
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <span class="prod-badge badge-new">Induction</span>
+            <button class="prod-wishlist"><i class="bi bi-heart"></i></button>
+            <img src="https://images.unsplash.com/photo-1528740561666-dc2479dc08ab?w=500&auto=format&q=80" alt="Plaque Induction" class="prod-img">
+          </div>
+          <div class="prod-body">
+            <div class="prod-category">Plaque de Cuisson</div>
+            <div class="prod-name">Table Induction 3 Feux Bridge — 80cm</div>
+            <div class="prod-price-row">
+              <span class="prod-price">345 000 FCFA</span>
+            </div>
+            <button class="btn-add-cart"><i class="bi bi-bag-plus"></i> Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 reveal delay-2">
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <button class="prod-wishlist"><i class="bi bi-heart"></i></button>
+            <img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500&auto=format&q=80" alt="Machine Café" class="prod-img">
+          </div>
+          <div class="prod-body">
+            <div class="prod-category">Machine à Café</div>
+            <div class="prod-name">Expresso Barista Pro 19 bars — Grains</div>
+            <div class="prod-price-row">
+              <span class="prod-price">189 000 FCFA</span>
+            </div>
+            <button class="btn-add-cart"><i class="bi bi-bag-plus"></i> Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 reveal delay-3">
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <span class="prod-badge badge-promo">−20%</span>
+            <button class="prod-wishlist"><i class="bi bi-heart"></i></button>
+            <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=500&auto=format&q=80" alt="TV OLED" class="prod-img">
+          </div>
+          <div class="prod-body">
+            <div class="prod-category">TV & Home Cinéma</div>
+            <div class="prod-name">TV 65" OLED evo 4K — IA α9 Gen7</div>
+            <div class="prod-price-row">
+              <span class="prod-price">795 000 FCFA</span>
+              <span class="prod-old-price">990 000</span>
+            </div>
+            <button class="btn-add-cart"><i class="bi bi-bag-plus"></i> Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 reveal delay-4">
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <span class="prod-badge badge-limited">8K</span>
+            <button class="prod-wishlist"><i class="bi bi-heart"></i></button>
+            <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=500&auto=format&q=80" alt="Barre de Son" class="prod-img">
+          </div>
+          <div class="prod-body">
+            <div class="prod-category">Audio Prestige</div>
+            <div class="prod-name">Barre de Son Dolby Atmos 5.1.2 — 550W</div>
+            <div class="prod-price-row">
+              <span class="prod-price">289 000 FCFA</span>
+            </div>
+            <button class="btn-add-cart"><i class="bi bi-bag-plus"></i> Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ IMMERSIVE ═══ -->
+<section style="background: var(--void); padding: 2rem 0 5rem;">
+  <div class="container reveal">
+    <div class="immersive">
+      <div class="immersive-bg"></div>
+      <div class="immersive-inner">
+        <div class="immersive-line"></div>
+        <div class="section-eyebrow">Art de vivre — DPHOUSE</div>
+        <h2 class="immersive-title">Redéfinissez votre<br><strong>façon d'habiter</strong></h2>
+        <p class="immersive-sub">Collection d'électroménager connecté, design italien et technologie allemande. L'exception pour ceux qui exigent le meilleur.</p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap mt-3">
+          <a href="#" class="btn-primary-gold">Collection Privée <i class="bi bi-arrow-right"></i></a>
+          <a href="#" class="btn-ghost-gold">Prendre RDV</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ ELECTRONIQUE ═══ -->
+<section style="background: var(--onyx);">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-5 flex-wrap gap-3 reveal">
+      <div>
+        <div class="section-eyebrow">Tech & Innovation</div>
+        <h2 class="section-title">Home Cinéma & <em>Audio</em></h2>
+        <div class="section-rule"></div>
+      </div>
+      <a href="#" class="btn-ghost-gold">Explorer →</a>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6 reveal delay-1"><div class="prod-card"><div class="prod-img-wrap"><span class="prod-badge badge-limited">Neo QLED</span><button class="prod-wishlist"><i class="bi bi-heart"></i></button><img src="https://images.unsplash.com/photo-1461151304267-38535e780c79?w=500&auto=format&q=80" alt="TV QLED" class="prod-img"></div><div class="prod-body"><div class="prod-category">TV Premium</div><div class="prod-name">TV Neo QLED 75" 8K — Mini LED</div><div class="prod-price-row"><span class="prod-price">1 190 000 FCFA</span></div><button class="btn-add-cart"><i class="bi bi-bag-plus"></i> Ajouter</button></div></div></div>
+      <div class="col-lg-3 col-md-6 reveal delay-2"><div class="prod-card"><div class="prod-img-wrap"><button class="prod-wishlist"><i class="bi bi-heart"></i></button><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500&auto=format&q=80" alt="Enceinte" class="prod-img"></div><div class="prod-body"><div class="prod-category">Enceinte Acoustique</div><div class="prod-name">Colonne Hi-Fi 3 voies — 400W RMS</div><div class="prod-price-row"><span class="prod-price">215 000 FCFA</span></div><button class="btn-add-cart"><i class="bi bi-bag-plus"></i> Ajouter</button></div></div></div>
+      <div class="col-lg-3 col-md-6 reveal delay-3"><div class="prod-card"><div class="prod-img-wrap"><span class="prod-badge badge-new">Smart</span><button class="prod-wishlist"><i class="bi bi-heart"></i></button><img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?w=500&auto=format&q=80" alt="Projecteur" class="prod-img"></div><div class="prod-body"><div class="prod-category">Vidéoprojecteur 4K</div><div class="prod-name">Laser UST 4K HDR — 120"</div><div class="prod-price-row"><span class="prod-price">875 000 FCFA</span></div><button class="btn-add-cart"><i class="bi bi-bag-plus"></i> Ajouter</button></div></div></div>
+      <div class="col-lg-3 col-md-6 reveal delay-4"><div class="prod-card"><div class="prod-img-wrap"><button class="prod-wishlist"><i class="bi bi-heart"></i></button><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&auto=format&q=80" alt="Casque Audio" class="prod-img"></div><div class="prod-body"><div class="prod-category">Audio Nomade</div><div class="prod-name">Casque Stéréo Premium ANC — Cuir</div><div class="prod-price-row"><span class="prod-price">145 000 FCFA</span></div><button class="btn-add-cart"><i class="bi bi-bag-plus"></i> Ajouter</button></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ GROS ÉLECTROMÉNAGER ═══ -->
+<section style="background: var(--void);">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-5 flex-wrap gap-3 reveal">
+      <div>
+        <div class="section-eyebrow">Grand Format</div>
+        <h2 class="section-title">Appareils <em>Intégrés</em></h2>
+        <div class="section-rule"></div>
+      </div>
+      <a href="#" class="btn-ghost-gold">Voir tout →</a>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6 reveal delay-1"><div class="prod-card"><div class="prod-img-wrap"><span class="prod-badge badge-new">Inverter</span><button class="prod-wishlist"><i class="bi bi-heart"></i></button><img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=500&auto=format&q=80" alt="Lave-linge" class="prod-img"></div><div class="prod-body"><div class="prod-category">Lave-linge</div><div class="prod-name">Lave-linge Frontal 9kg — 1400tr</div><div class="prod-price-row"><span class="prod-price">499 000 FCFA</span></div><button class="btn-add-cart"><i class="bi bi-bag-plus"></i> Ajouter</button></div></div></div>
+      <div class="col-lg-3 col-md-6 reveal delay-2"><div class="prod-card"><div class="prod-img-wrap"><span class="prod-badge badge-limited">Side by Side</span><button class="prod-wishlist"><i class="bi bi-heart"></i></button><img src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=500&auto=format&q=80" alt="Réfrigérateur" class="prod-img"></div><div class="prod-body"><div class="prod-category">Froid Premium</div><div class="prod-name">Réfrigérateur Américain 635L — WiFi</div><div class="prod-price-row"><span class="prod-price">1 290 000 FCFA</span></div><button class="btn-add-cart"><i class="bi bi-bag-plus"></i> Ajouter</button></div></div></div>
+      <div class="col-lg-3 col-md-6 reveal delay-3"><div class="prod-card"><div class="prod-img-wrap"><button class="prod-wishlist"><i class="bi bi-heart"></i></button><img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500&auto=format&q=80" alt="Lave-vaisselle" class="prod-img"></div><div class="prod-body"><div class="prod-category">Lave-vaisselle</div><div class="prod-name">Lave-vaisselle 15 Couverts — 38dB</div><div class="prod-price-row"><span class="prod-price">645 000 FCFA</span></div><button class="btn-add-cart"><i class="bi bi-bag-plus"></i> Ajouter</button></div></div></div>
+      <div class="col-lg-3 col-md-6 reveal delay-4"><div class="prod-card"><div class="prod-img-wrap"><span class="prod-badge badge-new">Pyrolyse</span><button class="prod-wishlist"><i class="bi bi-heart"></i></button><img src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=500&auto=format&q=80" alt="Four" class="prod-img"></div><div class="prod-body"><div class="prod-category">Four Encastrable</div><div class="prod-name">Four Multifonction 73L — Chaleur Tournante</div><div class="prod-price-row"><span class="prod-price">375 000 FCFA</span></div><button class="btn-add-cart"><i class="bi bi-bag-plus"></i> Ajouter</button></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ PROMO COUNTDOWN ═══ -->
+<section style="background: var(--carbon); border-top: 1px solid var(--smoke); border-bottom: 1px solid var(--smoke);">
+  <div class="container">
+    <div class="promo-banner reveal">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <div class="promo-tag"><i class="bi bi-lightning-fill"></i> Offre Flash — Durée Limitée</div>
+          <div class="promo-title">−35% sur <span class="gold">tout l'électroménager</span></div>
+          <p class="section-sub mt-2">Livraison express offerte + installation à domicile + garantie 5 ans. Ne manquez pas cette opportunité exclusive.</p>
+          <div class="promo-code"><i class="bi bi-tag-fill text-muted"></i> DPHOUSE35</div>
+        </div>
+        <div class="col-lg-5 mt-4 mt-lg-0">
+          <p class="section-eyebrow mb-3">L'offre expire dans</p>
+          <div class="countdown-wrap flex-wrap" id="countdown-wrap">
+            <div class="count-block"><span class="count-num" id="cd-h">23</span><div class="count-label">Heures</div></div>
+            <div style="display:flex;align-items:center;padding-bottom:0.5rem;color:var(--gold);font-size:1.5rem;font-weight:300;">:</div>
+            <div class="count-block"><span class="count-num" id="cd-m">59</span><div class="count-label">Minutes</div></div>
+            <div style="display:flex;align-items:center;padding-bottom:0.5rem;color:var(--gold);font-size:1.5rem;font-weight:300;">:</div>
+            <div class="count-block"><span class="count-num" id="cd-s">00</span><div class="count-label">Secondes</div></div>
+          </div>
+          <a href="#" class="btn-primary-gold mt-4 d-inline-flex">J'en profite maintenant <i class="bi bi-chevron-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ TESTIMONIALS ═══ -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="section-eyebrow">Ce qu'ils disent</div>
+      <h2 class="section-title">Ils nous font <em>confiance</em></h2>
+      <div class="section-rule centered"></div>
+    </div>
+    <div class="swiper swiper-testi">
+      <div class="swiper-wrapper pb-3">
+        <div class="swiper-slide">
+          <div class="testi-card">
+            <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+            <p class="testi-text">Une expérience d'achat véritablement haut de gamme. La TV OLED a été livrée et installée en 24h à Cotonou. Le technicien était professionnel et discret. Je recommande DPHOUSE sans hésitation.</p>
+            <div class="testi-author"><div class="testi-avatar">AK</div><div><div class="testi-name">Arnaud Kossou</div><div class="testi-location"><i class="bi bi-geo-alt-fill me-1" style="color:var(--gold-muted);font-size:0.6rem;"></i>Cotonou, Bénin</div></div></div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="testi-card">
+            <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+            <p class="testi-text">Les ustensiles de cuisine sont absolument magnifiques. La poêle en titane dépasse toutes mes attentes — chauffe uniforme, aucune accroche. Qualité clairement professionnelle.</p>
+            <div class="testi-author"><div class="testi-avatar">MD</div><div><div class="testi-name">Mariam Diallo</div><div class="testi-location"><i class="bi bi-geo-alt-fill me-1" style="color:var(--gold-muted);font-size:0.6rem;"></i>Porto-Novo, Bénin</div></div></div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="testi-card">
+            <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+            <p class="testi-text">Emballage soigné, produits conformes aux photos, livraison dans les délais. Le réfrigérateur américain transforme littéralement ma cuisine. Un investissement que je ne regrette pas du tout.</p>
+            <div class="testi-author"><div class="testi-avatar">JL</div><div><div class="testi-name">Jean-Marc Lokossou</div><div class="testi-location"><i class="bi bi-geo-alt-fill me-1" style="color:var(--gold-muted);font-size:0.6rem;"></i>Parakou, Bénin</div></div></div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="testi-card">
+            <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+            <p class="testi-text">Le service après-vente est remarquable. Un problème mineur résolu en moins de 2h. C'est rare de trouver ce niveau de service au Bénin. DPHOUSE a redéfini mes standards.</p>
+            <div class="testi-author"><div class="testi-avatar">FA</div><div><div class="testi-name">Fatou Agossou</div><div class="testi-location"><i class="bi bi-geo-alt-fill me-1" style="color:var(--gold-muted);font-size:0.6rem;"></i>Abomey-Calavi, Bénin</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-pagination mt-4 position-relative"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ BLOG ═══ -->
+<section style="background: var(--void);">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="section-eyebrow">Savoir & Inspiration</div>
+      <h2 class="section-title">Le Magazine <em>DPHOUSE</em></h2>
+      <div class="section-rule centered"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 reveal delay-1">
+        <div class="blog-card">
+          <div class="blog-img-wrap"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&auto=format&q=80" alt="Cuisine noire" class="blog-img"></div>
+          <div class="blog-body">
+            <div class="blog-cat">Cuisine</div>
+            <div class="blog-title">5 tendances cuisine noire & or pour 2026</div>
+            <p class="blog-excerpt">Minimalisme chic, matériaux nobles, électroménager intégré total black. Les inspirations qui transforment vos espaces.</p>
+            <a href="#" class="blog-link">Lire l'article <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal delay-2">
+        <div class="blog-card">
+          <div class="blog-img-wrap"><img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=600&auto=format&q=80" alt="OLED vs QLED" class="blog-img"></div>
+          <div class="blog-body">
+            <div class="blog-cat">Home Cinéma</div>
+            <div class="blog-title">OLED vs QLED : guide complet pour choisir</div>
+            <p class="blog-excerpt">Analyse technique comparative, test en conditions réelles au Bénin, conseils d'installation et rapport qualité-prix.</p>
+            <a href="#" class="blog-link">Lire l'article <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal delay-3">
+        <div class="blog-card">
+          <div class="blog-img-wrap"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&auto=format&q=80" alt="Smart Home" class="blog-img"></div>
+          <div class="blog-body">
+            <div class="blog-cat">Smart Home</div>
+            <div class="blog-title">Maison connectée : par où commencer en 2026</div>
+            <p class="blog-excerpt">De la domotique au réfrigérateur WiFi : guide pratique pour connecter votre intérieur intelligemment et progressivement.</p>
+            <a href="#" class="blog-link">Lire l'article <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ NEWSLETTER ═══ -->
+<section class="newsletter-section">
+  <div class="container text-center reveal">
+    <div class="section-eyebrow">Rejoignez le cercle</div>
+    <h2 class="section-title" style="font-size:clamp(1.8rem,3.5vw,2.6rem);">Recevez l'<em>Exception</em> en avant-première</h2>
+    <p class="section-sub mt-2 mb-4">Inscrivez-vous et accédez aux éditions limitées, offres exclusives et conseils d'experts.</p>
+    <div class="newsletter-form">
+      <input type="email" class="newsletter-input" placeholder="Votre adresse email">
+      <button class="newsletter-btn">S'abonner</button>
+    </div>
+    <div class="newsletter-perks mt-3">
+      <span class="newsletter-perk"><i class="bi bi-check-circle-fill"></i> −10% sur votre première commande</span>
+      <span class="newsletter-perk"><i class="bi bi-check-circle-fill"></i> Accès éditions limitées</span>
+      <span class="newsletter-perk"><i class="bi bi-check-circle-fill"></i> Sans spam, résiliable à tout moment</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ FOOTER ═══ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row gy-5">
+      <div class="col-lg-4">
+        <a href="#" class="logo-wrap"><div class="logo-main">DPHOUSE</div><span class="logo-sub">Maison d'Exception</span></a>
+        <p class="footer-brand-text mt-3">Showroom à Cotonou, Zogbadje. L'élite de l'équipement culinaire, de l'électroménager et des technologies de la maison.</p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="#" class="social-dot"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-dot"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-dot"><i class="bi bi-youtube"></i></a>
+          <a href="#" class="social-dot"><i class="bi bi-whatsapp"></i></a>
+          <a href="#" class="social-dot"><i class="bi bi-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <div class="footer-heading">Collections</div>
+        <ul class="footer-links">
+          <li><a href="#">Cuisine d'Art</a></li>
+          <li><a href="#">Fours Premium</a></li>
+          <li><a href="#">TV Gallery</a></li>
+          <li><a href="#">Salon Contemporain</a></li>
+          <li><a href="#">Smart Home</a></li>
+          <li><a href="#">Éditions Limitées</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <div class="footer-heading">Service Client</div>
+        <ul class="footer-links">
+          <li><a href="#">Contact & Showroom</a></li>
+          <li><a href="#">Livraison Express</a></li>
+          <li><a href="#">Retour sous 30 jours</a></li>
+          <li><a href="#">Garantie & SAV</a></li>
+          <li><a href="#">FAQ Prestige</a></li>
+          <li><a href="#">Installation offerte</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-md-4">
+        <div class="footer-heading">Newsletter Privilège</div>
+        <p class="footer-brand-text">Accédez aux éditions limitées, offres exclusives et conseils experts avant tout le monde.</p>
+        <div class="newsletter-form" style="max-width:100%;">
+          <input type="email" class="newsletter-input" placeholder="Votre email">
+          <button class="newsletter-btn">OK</button>
+        </div>
+        <div style="margin-top:1.5rem;">
+          <div class="footer-heading" style="font-size:0.9rem;">Nous trouver</div>
+          <p style="font-size:0.8rem;color:#555;line-height:1.65;">
+            <i class="bi bi-geo-alt-fill me-1" style="color:var(--gold-muted);"></i>Zogbadje, Cotonou — Bénin<br>
+            <i class="bi bi-clock-fill me-1" style="color:var(--gold-muted);"></i>Lun–Sam : 09h–19h | Dim : 10h–16h<br>
+            <i class="bi bi-telephone-fill me-1" style="color:var(--gold-muted);"></i>+229 66 78 93 94
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-legal">© 2026 DPHOUSE — Maison d'Exception. Tous droits réservés. &nbsp;<a href="#">Mentions légales</a> · <a href="#">Confidentialité</a> · <a href="#">CGV</a></span>
+      <span class="footer-tagline">L'excellence, sans compromis.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<a href="#" class="back-top" id="backTop"><i class="bi bi-chevron-up"></i></a>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+// ── CUSTOM CURSOR ──
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+if (cursor && ring) {
+  let mx = 0, my = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 4}px, ${my - 4}px)`;
+    ring.style.transform = `translate(${mx - 16}px, ${my - 16}px)`;
+  });
+  document.querySelectorAll('a, button, .cat-card, .prod-card, .blog-card').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
+  });
+}
+
+// ── HERO SWIPER ──
+new Swiper('.swiper-hero', {
+  loop: true,
+  speed: 800,
+  autoplay: { delay: 6000, disableOnInteraction: false },
+  effect: 'slide',
+  pagination: { el: '.swiper-hero .swiper-pagination', clickable: true, dynamicBullets: true },
+  navigation: { nextEl: '.swiper-hero .swiper-button-next', prevEl: '.swiper-hero .swiper-button-prev' },
+  on: {
+    slideChangeTransitionStart() {
+      document.querySelectorAll('.slide-content').forEach(el => { el.style.opacity = '0'; el.style.transform = 'translateY(20px)'; });
+    },
+    slideChangeTransitionEnd() {
+      const active = this.slides[this.activeIndex].querySelector('.slide-content');
+      if (active) { active.style.transition = 'opacity 0.7s ease, transform 0.7s ease'; active.style.opacity = '1'; active.style.transform = 'translateY(0)'; }
+    }
+  }
+});
+
+// ── TESTIMONIALS SWIPER ──
+new Swiper('.swiper-testi', {
+  loop: true,
+  speed: 700,
+  autoplay: { delay: 7000, disableOnInteraction: false },
+  slidesPerView: 1,
+  spaceBetween: 24,
+  breakpoints: { 768: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } },
+  pagination: { el: '.swiper-testi .swiper-pagination', clickable: true }
+});
+
+// ── COUNTDOWN ──
+(function countdown() {
+  const end = new Date().getTime() + 23 * 3600000 + 59 * 60000;
+  const h = document.getElementById('cd-h');
+  const m = document.getElementById('cd-m');
+  const s = document.getElementById('cd-s');
+  if (!h) return;
+  setInterval(() => {
+    const diff = end - new Date().getTime();
+    if (diff <= 0) { h.textContent = m.textContent = s.textContent = '00'; return; }
+    const hrs = Math.floor(diff / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    const secs = Math.floor((diff % 60000) / 1000);
+    h.textContent = String(hrs).padStart(2, '0');
+    m.textContent = String(mins).padStart(2, '0');
+    s.textContent = String(secs).padStart(2, '0');
+  }, 1000);
+})();
+
+// ── SCROLL REVEAL ──
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('in'); observer.unobserve(entry.target); } });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => observer.observe(el));
+
+// ── STICKY HEADER ──
+const header = document.getElementById('mainHeader');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 50);
+  document.getElementById('backTop').classList.toggle('show', window.scrollY > 400);
+});
+
+// ── CART BUTTON FEEDBACK ──
+document.querySelectorAll('.btn-add-cart').forEach(btn => {
+  btn.addEventListener('click', function () {
+    const orig = this.innerHTML;
+    this.innerHTML = '<i class="bi bi-check-lg"></i> Ajouté !';
+    this.style.background = 'var(--gold)';
+    this.style.color = '#0a0804';
+    setTimeout(() => { this.innerHTML = orig; this.style.background = ''; this.style.color = ''; }, 1500);
+  });
+});
+</script>
+</body>
+</html>
